@@ -1,0 +1,16 @@
+# WATCH & READ (sgakhil.github.io/shelf/): one link per line. Newest at the top.
+#
+#   Put  me:  in front of things you made or appear in (talks, interviews,
+#   podcasts, articles by or about you). Everything else shows as Recommended.
+#
+#   Add a short note after a  |  if you like.
+#
+# Examples (delete the # at the start of a line to use it):
+# me: https://www.youtube.com/watch?v=XXXXXXXXXXX | My talk at NAACCR 2025
+# https://www.example.com/some-article | Sharp piece on algorithmic management
+#
+# The site fills in titles, images and sources by itself a minute after you save.
+
+https://www.youtube.com/watch?v=gDjDWA4XUkI
+https://en.wikipedia.org/wiki/On_Certainty
+https://www.nytimes.com/video/opinion/100000011302829/what-does-it-actually-mean-to-write-like-a-human.html
