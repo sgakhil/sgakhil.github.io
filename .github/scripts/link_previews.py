@@ -1,7 +1,8 @@
 """Fetch preview details (title, image, site) for every link in links.txt.
 
 Runs on GitHub after each change to links.txt and writes assets/links.json,
-which the website reads. Links already in links.json keep their details and
+which the website reads, and shelf/feed.xml, an RSS feed people can
+subscribe to. Links already in links.json keep their details and
 the date they were first added, so only new links are fetched.
 Uses only Python's standard library.
 """
@@ -11,13 +12,17 @@ import re
 import sys
 import urllib.parse
 import urllib.request
-from datetime import date
+from datetime import date, datetime, timezone
+from email.utils import format_datetime
+from xml.sax.saxutils import escape
 from html.parser import HTMLParser
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / "links.txt"
 OUTPUT = ROOT / "assets" / "links.json"
+FEED = ROOT / "shelf" / "feed.xml"
+SITE = "https://sgakhil.github.io"
 UA = "Mozilla/5.0 (compatible; link-preview-bot; +https://sgakhil.github.io/)"
 
 
@@ -108,6 +113,63 @@ def fetch_details(url):
     }
 
 
+def slug_title(url):
+    """A readable title from the address itself, for sites that block preview fetching."""
+    segs = [urllib.parse.unquote(x) for x in urllib.parse.urlparse(url).path.split("/") if x][::-1]
+    seg = next((x for x in segs if re.search(r"[a-z]{3,}", x, re.I) and re.search(r"[-_]", x)), None) \
+        or next((x for x in segs if re.search(r"[a-z]{4,}", x, re.I)), "")
+    t = re.sub(r"\s+", " ", re.sub(r"[-_]+", " ", re.sub(r"\.(html?|php|aspx?)$", "", seg, flags=re.I))).strip()
+    return t[:1].upper() + t[1:]
+
+
+def rss_date(day):
+    d = datetime.fromisoformat(day).replace(hour=12, tzinfo=timezone.utc)
+    return format_datetime(d)
+
+
+def write_feed(entries, items):
+    """RSS 2.0, newest first. Dates come from when each link was first added,
+    so the file only changes when the shelf does."""
+    rows = []
+    for e, it in zip(entries, items):
+        title = it.get("title") or ("Video on YouTube" if it.get("youtube") else slug_title(e["url"])) or it.get("site") or e["url"]
+        parts = []
+        if e["note"]:
+            parts.append(f"<p><em>{escape(e['note'])}</em></p>")
+        if it.get("description"):
+            parts.append(f"<p>{escape(it['description'])}</p>")
+        author = it.get("author") if it.get("author") != it.get("site") else ""
+        src = " · ".join(x for x in (it.get("site"), author) if x)
+        if src:
+            parts.append(f"<p>{escape(src)}</p>")
+        rows.append((it["added"], f"""  <item>
+    <title>{escape(title)}</title>
+    <link>{escape(e['url'])}</link>
+    <guid isPermaLink="false">{escape(e['url'])}</guid>
+    <pubDate>{rss_date(it['added'])}</pubDate>
+    <category>{'By me' if e['mine'] else 'Recommended'}</category>
+    <description>{escape(''.join(parts))}</description>
+  </item>"""))
+    # newest first; links added the same day keep their order in links.txt
+    rows = [r for _, r in sorted(enumerate(rows), key=lambda x: (x[1][0], -x[0]), reverse=True)]
+    latest = max((it["added"] for it in items), default=date.today().isoformat())
+    feed = f"""<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>Watch &amp; read · Akhil S. G.</title>
+  <link>{SITE}/shelf/</link>
+  <atom:link href="{SITE}/shelf/feed.xml" rel="self" type="application/rss+xml"/>
+  <description>Recordings and writing of mine, and things I keep coming back to.</description>
+  <language>en</language>
+  <lastBuildDate>{rss_date(latest)}</lastBuildDate>
+{chr(10).join(r[1] for r in rows)}
+</channel>
+</rss>
+"""
+    FEED.parent.mkdir(exist_ok=True)
+    FEED.write_text(feed, encoding="utf-8")
+
+
 def main():
     known = {}
     if OUTPUT.exists():
@@ -133,6 +195,7 @@ def main():
         out.append(item)
     OUTPUT.parent.mkdir(exist_ok=True)
     OUTPUT.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    write_feed(entries, out)
     print(f"{len(out)} links, {fetched} fetched")
     for f in failed:
         print("could not fetch:", f, file=sys.stderr)
