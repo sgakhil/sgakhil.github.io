@@ -35,10 +35,17 @@ def parse_line(line):
     if re.match(r"^me\s*:", line, re.I):
         mine, line = True, re.sub(r"^me\s*:\s*", "", line, flags=re.I)
     url, _, note = line.partition("|")
+    tags = []
+    def take(m):
+        t = m.group(2).lower()
+        if t not in tags:
+            tags.append(t)
+        return ""
+    note = re.sub(r"(^|\s)#([^\W\d_][\w-]*)", take, note)  # #words in the note are tags
     url, note = url.strip(), note.strip()
     if not re.match(r"^https?://", url):
         return None
-    return {"url": url, "mine": mine, "note": note}
+    return {"url": url, "mine": mine, "note": note, "tags": tags}
 
 
 def parse_file(text):
@@ -48,7 +55,7 @@ def parse_file(text):
         t = line.strip()
         if t.startswith(">"):
             if entries:
-                q, at = re.sub(r"^>\s*", "", t), ""
+                q, at = re.sub(r"^>+\s*", "", t), ""
                 m = re.search(r"\s@\s*([^@]+)$", q)
                 if m:
                     q, at = q[: m.start()].strip(), m.group(1).strip()
@@ -181,7 +188,8 @@ def write_feed(entries, items):
     <link>{escape(e['url'])}</link>
     <guid isPermaLink="false">{escape(e['url'])}</guid>
     <pubDate>{rss_date(it['added'])}</pubDate>
-    <category>{'By me' if e['mine'] else 'Recommended'}</category>
+    <category>{'By me' if e['mine'] else 'Recommended'}</category>{''.join(f'''
+    <category>{escape(t)}</category>''' for t in e.get('tags', []))}
     <description>{escape(''.join(parts))}</description>
   </item>"""))
     # newest first; links added the same day keep their order in links.txt
