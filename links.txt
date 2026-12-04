@@ -1,4 +1,4 @@
-# WATCH & READ (sgakhil.github.io/shelf/): one link per line. Newest at the top.
+# SHELF (sgakhil.github.io/shelf/): one link per line. Newest at the top.
 #
 #   Put  me:  in front of things you made or appear in (talks, interviews,
 #   podcasts, articles by or about you). Everything else shows as Recommended.
@@ -16,16 +16,16 @@
 #
 # The site fills in titles, images and sources by itself a minute after you save.
 
-https://www.youtube.com/watch?v=gDjDWA4XUkI | Summary done right!
+https://www.youtube.com/watch?v=gDjDWA4XUkI | Summary done right! #video
 > What emerges is the image of history as a process that generates problems. What emerges is a concept of time that becomes experienced as a scarce resource for the mastery of problems. It is experienced as the pressure of time. @ 9:20
 > 'The Zeitgeist' or 'Spirit of Age', one of the new words that inspired Hegel, characterizes the present as a transition which is consumed in the consciousness of a speeding up and in the expectation of the differentness of past and future.
 > Hegel sees philosophy confronted with the task of grasping its own time in thought.
 > It is the structure of a self-relating, knowing subject, which bends back upon itself as object, in order to grasp itself as in a mirror image – literally in a 'speculative' way.
 >> The three most important topics on which the discourse of modernity focused: (1) the critique of subject-centered reason; (2) the exposed position of intellectuals; (3) the responsibility, or the claimed responsibility, for historical continuity or discontinuity, for revolution or counter-revolution. @ 30.06
 
-https://en.wikipedia.org/wiki/On_Certainty | The book that influenced my PhD Dissertation
+https://en.wikipedia.org/wiki/On_Certainty | The book that influenced my PhD Dissertation #book
 > If you tried to doubt everything you would not get as far as doubting anything. The game of doubting itself presupposes certainty. @ §115
 
-https://www.nytimes.com/video/opinion/100000011302829/what-does-it-actually-mean-to-write-like-a-human.html | Do you want to make it more conversational or formal?
+https://www.nytimes.com/video/opinion/100000011302829/what-does-it-actually-mean-to-write-like-a-human.html | Do you want to make it more conversational or formal? #news
 > Something I have been thinking about for a while is why AI sounds so much like how I was taught to write English—everything from the use of "perfect words" to structuring arguments in threes, which are the remains of a bygone era in the Global South. How did AI learn to write like this first, before now being pushed to sound more "humanized"?
 > As the video explains, the goalpost for what it means to sound "human" is always in motion for some of us. Speaking and writing English in a particular, formal way was—and still is—a way to gain respect, to advance, and to stand in the company of the respected. Where has that taken us? Now, we are left doubting everything we write and intentionally adding errors just to feel more human? and staring numb at the follow-up question from the AI: "Do you want to make it more conversational or formal?"
