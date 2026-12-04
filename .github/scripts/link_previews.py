@@ -41,6 +41,28 @@ def parse_line(line):
     return {"url": url, "mine": mine, "note": note}
 
 
+def parse_file(text):
+    """Links, each with the > quote lines written under it."""
+    entries = []
+    for line in text.splitlines():
+        t = line.strip()
+        if t.startswith(">"):
+            if entries:
+                q, at = re.sub(r"^>\s*", "", t), ""
+                m = re.search(r"\s@\s*([^@]+)$", q)
+                if m:
+                    q, at = q[: m.start()].strip(), m.group(1).strip()
+                q = re.sub(r'^["“]+|["”]+$', "", q).strip()
+                if q:
+                    entries[-1]["quotes"].append({"q": q, "at": at})
+            continue
+        e = parse_line(line)
+        if e:
+            e["quotes"] = []
+            entries.append(e)
+    return entries
+
+
 def youtube_id(url):
     m = re.search(r"(?:youtube\.com/(?:watch\?(?:.*&)?v=|embed/|shorts/|live/)|youtu\.be/)([\w-]{11})", url)
     return m.group(1) if m else None
@@ -145,6 +167,9 @@ def write_feed(entries, items):
         parts = []
         if e["note"]:
             parts.append(f"<p><em>{escape(e['note'])}</em></p>")
+        for q in e.get("quotes", []):
+            at = f" <small>({escape(q['at'])})</small>" if q["at"] else ""
+            parts.append(f"<blockquote>“{escape(q['q'])}”{at}</blockquote>")
         if it.get("description"):
             parts.append(f"<p>{escape(it['description'])}</p>")
         author = it.get("author") if it.get("author") != it.get("site") else ""
@@ -183,7 +208,7 @@ def main():
     known = {}
     if OUTPUT.exists():
         known = {x["url"]: x for x in json.loads(OUTPUT.read_text(encoding="utf-8"))}
-    entries = [e for e in map(parse_line, SOURCE.read_text(encoding="utf-8").splitlines()) if e]
+    entries = parse_file(SOURCE.read_text(encoding="utf-8"))
     out, fetched, failed = [], 0, []
     for e in entries:
         old = known.get(e["url"], {})
