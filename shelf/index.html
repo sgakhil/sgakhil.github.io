@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Watch &amp; read — Akhil S. G.</title>
+<title>Shelf — Akhil S. G.</title>
 <meta name="description" content="Talks, videos and reading: recordings and writing by Akhil S. G., and things worth your time.">
 <link rel="canonical" href="https://sgakhil.github.io/shelf/">
-<link rel="alternate" type="application/rss+xml" title="Watch &amp; read · Akhil S. G." href="/shelf/feed.xml">
+<link rel="alternate" type="application/rss+xml" title="Shelf · Akhil S. G." href="/shelf/feed.xml">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23B71C1C'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='30' fill='white'%3ESG%3C/text%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Akhil S. G.">
-<meta property="og:title" content="Watch &amp; read — Akhil S. G.">
+<meta property="og:title" content="Shelf — Akhil S. G.">
 <meta property="og:description" content="Talks, videos and reading: recordings and writing by Akhil S. G., and things worth your time.">
 <meta property="og:url" content="https://sgakhil.github.io/shelf/">
 <meta property="og:image" content="https://sgakhil.github.io/assets/og-card.png">
@@ -120,7 +120,7 @@ a.wr-at { color: var(--accent); }
 </header>
 
 <main>
-  <h1>Watch &amp; read</h1>
+  <h1>Shelf</h1>
   <p class="sub">Recordings and writing of mine, and things I keep coming back to.</p>
   <div class="subscribe">
     <button type="button" class="sub-btn" id="subBtn" aria-expanded="false" aria-controls="subBox"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="3" cy="13" r="1.8"/><path d="M1.5 6.8a7.7 7.7 0 0 1 7.7 7.7M1.5 1.8a12.7 12.7 0 0 1 12.7 12.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Subscribe</button><span class="sub-sep" id="tagSep" hidden aria-hidden="true">·</span><button type="button" class="sub-btn" id="tagBtn" hidden aria-expanded="false" aria-controls="wrTags"><span aria-hidden="true">#</span>Tags</button>
@@ -171,7 +171,7 @@ a.wr-at { color: var(--accent); }
   });
 })();
 
-// ── Watch & read: reads links.txt (your list) and assets/links.json (details filled in by GitHub) ──
+// ── Shelf: reads links.txt (your list) and assets/links.json (details filled in by GitHub) ──
 {
   const esc = x => String(x ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const ytId = u => (u.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([\w-]{11})/) || [])[1];
