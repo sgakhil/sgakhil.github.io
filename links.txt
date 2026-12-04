@@ -11,6 +11,6 @@
 #
 # The site fills in titles, images and sources by itself a minute after you save.
 
-https://www.youtube.com/watch?v=gDjDWA4XUkI
-https://en.wikipedia.org/wiki/On_Certainty
+https://www.youtube.com/watch?v=gDjDWA4XUkI | Summary done right!
+https://en.wikipedia.org/wiki/On_Certainty | The book that influenced my PhD Dissertation
 https://www.nytimes.com/video/opinion/100000011302829/what-does-it-actually-mean-to-write-like-a-human.html
