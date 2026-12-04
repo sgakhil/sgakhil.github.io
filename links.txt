@@ -5,12 +5,21 @@
 #
 #   Add a short note after a  |  if you like.
 #
+#   Add quotes on the lines under a link, each starting with  >
+#   End a quote with  @ 9:20  to mark the moment in a video (it links there),
+#   or  @ p. 42  for a page. The first two show; the rest open with a click.
+#
 # Examples (delete the # at the start of a line to use it):
 # me: https://www.youtube.com/watch?v=XXXXXXXXXXX | My talk at NAACCR 2025
 # https://www.example.com/some-article | Sharp piece on algorithmic management
+# > A line worth keeping. @ p. 42
 #
 # The site fills in titles, images and sources by itself a minute after you save.
 
 https://www.youtube.com/watch?v=gDjDWA4XUkI | Summary done right!
+> What emerges is the image of history as a process that generates problems. What emerges is a concept of time that becomes experienced as a scarce resource for the mastery of problems. It is experienced as the pressure of time. @ 9:20
+> 'The Zeitgeist' or 'Spirit of Age', one of the new words that inspired Hegel, characterizes the present as a transition which is consumed in the consciousness of a speeding up and in the expectation of the differentness of past and future.
+> Hegel sees philosophy confronted with the task of grasping its own time in thought.
+> It is the structure of a self-relating, knowing subject, which bends back upon itself as object, in order to grasp itself as in a mirror image – literally in a 'speculative' way.
 https://en.wikipedia.org/wiki/On_Certainty | The book that influenced my PhD Dissertation
 https://www.nytimes.com/video/opinion/100000011302829/what-does-it-actually-mean-to-write-like-a-human.html
