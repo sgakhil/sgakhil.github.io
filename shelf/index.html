@@ -16,174 +16,81 @@
 <meta property="og:image" content="https://sgakhil.github.io/assets/og-card.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&family=Source+Sans+3:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Caveat:wght@500;700&family=Manjari:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&family=Source+Sans+3:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root {
-  --ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);
-  --sidebar: 330px;
   --serif: 'Source Serif 4', Georgia, serif;
   --sans: 'Source Sans 3', system-ui, sans-serif;
   --mono: 'IBM Plex Mono', ui-monospace, monospace;
-  --hand: 'Caveat', 'Segoe Print', 'Bradley Hand', cursive;
 }
-[data-theme="light"] {
-  --bg: #ffffff;
-  --bg-alt: #f7f7f6;
-  --text: #2c3e50;
-  --text-light: #52606d;
-  --text-muted: #8a96a3;
-  --accent: #B71C1C;
-  --accent-light: #fceaea;
-  --accent-dark: #8B0000;
-  --border: #e6e9ee;
-  --card-bg: #ffffff;
-  --shadow: 0 4px 14px rgba(0,0,0,0.06);
-}
-[data-theme="dark"] {
-  --bg: #1a1f2e;
-  --bg-alt: #222838;
-  --text: #dbe0e8;
-  --text-light: #a3aebc;
-  --text-muted: #7a879a;
-  --accent: #E0453F;
-  --accent-light: rgba(224,69,63,0.12);
-  --accent-dark: #F06A64;
-  --border: #2d3548;
-  --card-bg: #222838;
-  --shadow: 0 4px 14px rgba(0,0,0,0.3);
-}
-
+[data-theme="light"] { --bg: #ffffff; --text: #2c3e50; --text-light: #52606d; --text-muted: #8a96a3; --accent: #B71C1C; --accent-dark: #8B0000; --border: #e6e9ee; --bg-alt: #f7f7f6; }
+[data-theme="dark"]  { --bg: #1a1f2e; --text: #dbe0e8; --text-light: #a3aebc; --text-muted: #7a879a; --accent: #E0453F; --accent-dark: #F06A64; --border: #2d3548; --bg-alt: #222838; }
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 [hidden] { display: none !important; }
-body {
-  font-family: var(--sans);
-  font-size: 17px;
-  background: var(--bg);
-  color: var(--text);
-  line-height: 1.65;
-  transition: background 0.3s var(--ease), color 0.3s var(--ease);
-}
+body { font-family: var(--sans); font-size: 17px; line-height: 1.65; background: var(--bg); color: var(--text); transition: background 0.3s, color 0.3s; }
 a { color: var(--accent); text-decoration: none; }
 a:hover { color: var(--accent-dark); text-decoration: underline; text-underline-offset: 3px; }
-.theme-btn {
-  margin-top: 1.25rem;
-  display: inline-flex; align-items: center; gap: 0.5rem;
-  background: none; border: 1px solid var(--border); border-radius: 6px;
-  padding: 0.35rem 0.75rem; cursor: pointer;
-  font-family: var(--sans); font-size: 0.8rem; color: var(--text-light);
-}
-.theme-btn:hover { border-color: var(--accent); color: var(--accent); }
-.eyebrow {
-  font-family: var(--mono); font-size: 0.72rem; color: var(--accent);
-  text-transform: uppercase; letter-spacing: 0.14em; margin-bottom: 0.5rem;
-}
-.lede { color: var(--text-light); max-width: 68ch; margin-bottom: 2rem; }
-.tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.75rem; }
-.tab {
-  display: inline-flex; align-items: center; gap: 0.45rem;
-  padding: 0.42rem 0.95rem; border-radius: 20px; border: 1px solid var(--border);
-  background: transparent; color: var(--text-light);
-  font-family: var(--sans); font-size: 0.86rem; font-weight: 500; cursor: pointer; transition: all 0.2s;
-}
-.tab .count { font-family: var(--mono); font-size: 0.7rem; opacity: 0.7; }
-.tab:hover { border-color: var(--accent); color: var(--accent); }
-.tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
-.tab.active .count { opacity: 0.85; }
-
-/* ─────────── PAGE ─────────── */
-.top { max-width: 920px; margin: 0 auto; padding: 1.5rem 2rem 0; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-.home { font-family: var(--serif); font-weight: 700; font-size: 1.05rem; color: var(--text); }
-.home:hover { color: var(--accent); text-decoration: none; }
-.home span { color: var(--accent); margin-right: 0.35rem; }
-.top .theme-btn { margin: 0; }
-main { max-width: 920px; margin: 0 auto; padding: 3rem 2rem 2rem; }
-h1 { font-family: var(--serif); font-size: clamp(2rem, 4vw, 2.6rem); font-weight: 700; letter-spacing: -0.01em; line-height: 1.15; margin-bottom: 0.7rem; text-wrap: balance; }
-.how { font-size: 0.85rem; color: var(--text-muted); }
-.wr-empty { padding: 2.5rem 0; color: var(--text-light); font-style: italic; }
-footer { max-width: 920px; margin: 0 auto; padding: 2rem 2rem 2.5rem; font-size: 0.82rem; color: var(--text-muted); border-top: 1px solid var(--border); }
+.wrap { max-width: 720px; margin: 0 auto; padding: 0 1.5rem; }
+.top { display: flex; justify-content: space-between; align-items: baseline; padding-top: 1.75rem; font-size: 0.9rem; }
+.top a { color: var(--text-light); }
+.top a:hover { color: var(--accent); }
+.plain-btn { background: none; border: none; padding: 0; font: inherit; font-size: 0.9rem; color: var(--text-muted); cursor: pointer; }
+.plain-btn:hover { color: var(--accent); }
+main { padding-top: 3.5rem; padding-bottom: 3rem; }
+h1 { font-family: var(--serif); font-size: 2rem; font-weight: 700; line-height: 1.2; margin-bottom: 0.4rem; }
+.sub { color: var(--text-light); margin-bottom: 2.5rem; }
+h2 { font-family: var(--serif); font-size: 1.25rem; font-weight: 600; margin: 2.5rem 0 0.5rem; }
+footer { padding-top: 1.5rem; padding-bottom: 2.5rem; border-top: 1px solid var(--border); font-size: 0.85rem; color: var(--text-muted); }
 footer a { color: var(--text-light); }
-@media (max-width: 600px) { .top, main, footer { padding-left: 1rem; padding-right: 1rem; } main { padding-top: 2rem; } }
-
-/* ─────────── WATCH & READ ─────────── */
+@media print { .plain-btn { display: none; } }
+/* ─────────── PAGE ─────────── */
+.wr-group:first-of-type h2 { margin-top: 0; }
 .wr-list { list-style: none; }
-.wr-item { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 1.25rem; align-items: start; padding: 1rem 0; border-bottom: 1px solid var(--border); }
-.wr-item:last-child { border-bottom: none; }
-.wr-list:not(.all) .wr-item.extra { display: none; }
-.wr-thumb {
-  position: relative; display: block; width: 128px; aspect-ratio: 16 / 9; border-radius: 6px; overflow: hidden;
-  background: var(--bg-alt); border: 1px solid var(--border); padding: 0; cursor: pointer;
-}
-.wr-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.35s var(--ease); }
-.wr-item:hover .wr-thumb img { transform: scale(1.04); }
-.wr-thumb.tile { display: grid; place-items: center; }
-.wr-thumb.tile img { width: 26px; height: 26px; object-fit: contain; }
-.wr-thumb .letter { font-family: var(--serif); font-weight: 700; font-size: 1.5rem; color: var(--accent); }
-.wr-play {
-  position: absolute; inset: 0; margin: auto; width: 34px; height: 34px; border-radius: 50%;
-  background: rgba(0,0,0,0.62); display: grid; place-items: center; transition: background 0.2s;
-}
-.wr-play::before { content: ''; margin-left: 3px; border-style: solid; border-width: 7px 0 7px 11px; border-color: transparent transparent transparent #fff; }
-.wr-thumb:hover .wr-play { background: var(--accent); }
-.wr-meta { font-size: 0.78rem; color: var(--text-muted); }
-.wr-meta .mine { color: var(--accent); font-weight: 600; }
-.wr-title { display: block; font-family: var(--serif); font-weight: 600; font-size: 1.02rem; line-height: 1.35; color: var(--text); margin-top: 0.15rem; }
+.wr-list li { padding: 0.7rem 0; border-bottom: 1px solid var(--border); }
+.wr-list li:last-child { border-bottom: none; }
+.wr-list:not(.all) li.extra { display: none; }
+.wr-title { font-family: var(--serif); font-size: 1.05rem; color: var(--text); }
 .wr-title:hover { color: var(--accent); }
-.wr-note { font-size: 0.88rem; color: var(--text-light); margin-top: 0.25rem; font-style: italic; }
-.wr-player { grid-column: 1 / -1; aspect-ratio: 16 / 9; width: 100%; max-width: 760px; border-radius: 8px; overflow: hidden; background: #000; }
-.wr-player iframe { width: 100%; height: 100%; border: 0; display: block; }
-.wr-more { margin-top: 1rem; background: none; border: 1px solid var(--border); border-radius: 6px; padding: 0.45rem 1rem; font-family: var(--sans); font-size: 0.86rem; font-weight: 500; color: var(--text-light); cursor: pointer; }
-.wr-more:hover { border-color: var(--accent); color: var(--accent); }
-@media (max-width: 600px) {
-  .wr-item { grid-template-columns: 96px minmax(0, 1fr); gap: 0.9rem; }
-  .wr-thumb { width: 96px; }
-}
-
-@media print {
-  .theme-btn, .wr-filter, .wr-more, .wr-player, .wr-play { display: none !important; }
-  .wr-list .wr-item.extra { display: grid !important; }
-}
+.wr-meta { font-size: 0.82rem; color: var(--text-muted); }
+.wr-note { font-size: 0.9rem; color: var(--text-light); font-style: italic; }
+.wr-more { margin-top: 0.5rem; }
+.wr-empty { color: var(--text-light); font-style: italic; }
+@media print { .wr-list li.extra { display: block !important; } .wr-more { display: none !important; } }
 </style>
 </head>
 <body>
+<div class="wrap">
 <header class="top">
-  <a class="home" href="/"><span aria-hidden="true">←</span>Akhil S. G.</a>
-  <button class="theme-btn" id="themeToggle" aria-label="Toggle dark mode"><span id="themeIcon">🌙</span><span id="themeLabel">Dark mode</span></button>
+  <a href="/">← Akhil S. G.</a>
+  <button type="button" class="plain-btn" id="themeToggle">Dark mode</button>
 </header>
 
 <main>
-  <p class="eyebrow">Watch &amp; read</p>
-  <h1>Talks, videos &amp; reading</h1>
-  <p class="lede">Recordings and writing of mine, and things I keep coming back to.</p>
-  <div class="tabs wr-filter" id="wrFilter" hidden>
-    <button type="button" class="tab active" data-wr="all">All <span class="count"></span></button>
-    <button type="button" class="tab" data-wr="mine">By me <span class="count"></span></button>
-    <button type="button" class="tab" data-wr="rec">Recommended <span class="count"></span></button>
-  </div>
-  <ul class="wr-list" id="wrList"></ul>
+  <h1>Watch &amp; read</h1>
+  <p class="sub">Recordings and writing of mine, and things I keep coming back to.</p>
+  <div id="wrOut"></div>
   <p class="wr-empty" id="wrEmpty" hidden>Nothing on the shelf yet.</p>
-  <button type="button" class="wr-more" id="wrMore" hidden></button>
 </main>
 
-<footer><a href="/">← Back to Akhil S. G.</a></footer>
+<footer><a href="/">Akhil S. G.</a></footer>
+</div>
 
 <script>
 // Theme: shared with the main page, so the choice carries over
 (function () {
-  const root = document.documentElement, icon = document.getElementById('themeIcon'), label = document.getElementById('themeLabel');
-  function apply(t) { root.dataset.theme = t; icon.textContent = t === 'dark' ? '☀️' : '🌙'; label.textContent = t === 'dark' ? 'Light mode' : 'Dark mode'; }
+  const root = document.documentElement, btn = document.getElementById('themeToggle');
+  function apply(t) { root.dataset.theme = t; btn.textContent = t === 'dark' ? 'Light mode' : 'Dark mode'; }
   try { const saved = localStorage.getItem('theme'); if (saved) apply(saved); } catch (e) {}
-  document.getElementById('themeToggle').addEventListener('click', () => {
+  btn.addEventListener('click', () => {
     const next = root.dataset.theme === 'dark' ? 'light' : 'dark'; apply(next);
     try { localStorage.setItem('theme', next); } catch (e) {}
   });
 })();
-
 // ── Watch & read: reads links.txt (your list) and assets/links.json (details filled in by GitHub) ──
 {
   const SHOW = 20;
   const esc = x => String(x ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const safeUrl = u => /^https?:\/\//i.test(u || '') ? u : '';
-  const ytId = u => (u.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([\w-]{11})/) || [])[1];
+    const ytId = u => (u.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([\w-]{11})/) || [])[1];
   const host = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return u; } };
   // a readable title from the address itself, for sites that block preview fetching
   const slugTitle = u => {
@@ -206,62 +113,28 @@ footer a { color: var(--text-light); }
     const d = x.details || {}, vid = d.youtube || ytId(x.url);
     const title = d.title || (vid ? 'Video on YouTube' : slugTitle(x.url) || host(x.url));
     const site = d.site || (vid ? 'YouTube' : host(x.url));
-    const img = safeUrl(d.image) || (vid ? `https://i.ytimg.com/vi/${vid}/hqdefault.jpg` : '');
-    const icon = safeUrl(d.icon);
-    const thumbInner = img
-      ? `<img src="${esc(img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.classList.add('tile');this.outerHTML='<span class=&quot;letter&quot;>${esc(site[0] || '•').toUpperCase()}</span>'">`
-      : icon ? `<img src="${esc(icon)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<span class=&quot;letter&quot;>${esc(site[0] || '•').toUpperCase()}</span>'">`
-             : `<span class="letter">${esc((site[0] || '•').toUpperCase())}</span>`;
-    const thumb = vid
-      ? `<button type="button" class="wr-thumb" data-play="${esc(vid)}" aria-label="Play ${esc(title)}">${thumbInner}<span class="wr-play" aria-hidden="true"></span></button>`
-      : `<a class="wr-thumb${img ? '' : ' tile'}" href="${esc(x.url)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">${thumbInner}</a>`;
-    const meta = [x.mine ? '<span class="mine">By me</span>' : '', esc(d.author && d.author !== site ? `${site} · ${d.author}` : site), esc(month(d.added))].filter(Boolean).join(' · ');
-    return `<li class="wr-item${i >= SHOW ? ' extra' : ''}" data-mine="${x.mine}">
-      ${thumb}
-      <div>
-        <div class="wr-meta">${meta}</div>
-        <a class="wr-title" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(title)}</a>
-        ${x.note ? `<div class="wr-note">${esc(x.note)}</div>` : ''}
-      </div>
+    const meta = [esc(d.author && d.author !== site ? `${site} · ${d.author}` : site), vid ? 'video' : '', esc(month(d.added))].filter(Boolean).join(' · ');
+    return `<li${i >= SHOW ? ' class="extra"' : ''}>
+      <a class="wr-title" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(title)}</a>
+      <div class="wr-meta">${meta}</div>
+      ${x.note ? `<div class="wr-note">${esc(x.note)}</div>` : ''}
     </li>`;
+  }
+
+  function group(heading, items) {
+    const more = items.length > SHOW ? `<a href="#" class="wr-more" data-more>Show all ${items.length}</a>` : '';
+    return `<div class="wr-group">${heading ? `<h2>${heading}</h2>` : ''}<ul class="wr-list">${items.map(row).join('')}</ul>${more}</div>`;
   }
 
   function show(items) {
     if (!items.length) { document.getElementById('wrEmpty').hidden = false; return; }
-    const list = document.getElementById('wrList'), more = document.getElementById('wrMore'), filter = document.getElementById('wrFilter');
-    list.innerHTML = items.map(row).join('');
-    const mineN = items.filter(x => x.mine).length, recN = items.length - mineN;
-    if (mineN && recN) {
-      filter.hidden = false;
-      const counts = { all: items.length, mine: mineN, rec: recN };
-      filter.querySelectorAll('.tab').forEach(t => { t.querySelector('.count').textContent = counts[t.dataset.wr]; });
-    }
-    const refresh = which => {
-      let n = 0;
-      list.querySelectorAll('.wr-item').forEach(li => {
-        const ok = which === 'all' || (which === 'mine') === (li.dataset.mine === 'true');
-        li.hidden = !ok;
-        if (ok) li.classList.toggle('extra', n++ >= SHOW);
-      });
-      more.hidden = n <= SHOW || list.classList.contains('all');
-      more.textContent = `Show all ${n}`;
-    };
-    filter.addEventListener('click', e => {
-      const t = e.target.closest('.tab'); if (!t) return;
-      filter.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b === t));
-      refresh(t.dataset.wr);
+    const out = document.getElementById('wrOut');
+    const mine = items.filter(x => x.mine), rec = items.filter(x => !x.mine);
+    out.innerHTML = mine.length && rec.length ? group('By me', mine) + group('Recommended', rec) : group('', items);
+    out.addEventListener('click', e => {
+      const m = e.target.closest('[data-more]'); if (!m) return;
+      e.preventDefault(); m.previousElementSibling.classList.add('all'); m.remove();
     });
-    more.addEventListener('click', () => { list.classList.add('all'); more.hidden = true; });
-    // videos play right in the list
-    list.addEventListener('click', e => {
-      const b = e.target.closest('[data-play]'); if (!b) return;
-      const li = b.closest('.wr-item'), open = li.querySelector('.wr-player');
-      if (open) { open.remove(); return; }
-      list.querySelectorAll('.wr-player').forEach(p => p.remove());
-      li.insertAdjacentHTML('beforeend', `<div class="wr-player"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(b.dataset.play)}?autoplay=1&rel=0" title="${esc(li.querySelector('.wr-title').textContent)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`);
-    });
-    refresh('all');
-    document.getElementById('wrEmpty').hidden = true;
   }
 
   Promise.all([
