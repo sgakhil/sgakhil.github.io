@@ -83,6 +83,15 @@ def clean(s, n=None):
     return (s[: n - 1].rstrip() + "…") if n and len(s) > n else s
 
 
+def tidy_title(title, url):
+    """'On Certainty - Wikipedia' -> 'On Certainty': drop a trailing site name."""
+    host = re.sub(r"[^a-z0-9]", "", urllib.parse.urlparse(url).netloc.lower())
+    m = re.match(r"^(.{4,}?)\s+[-|–—·:]\s+([^-|–—·:]{2,40})$", title or "")
+    if m and re.sub(r"[^a-z0-9]", "", m.group(2).lower()) in host:
+        return m.group(1).strip()
+    return title
+
+
 def site_name(url):
     host = urllib.parse.urlparse(url).netloc.lower()
     return re.sub(r"^www\.", "", host)
@@ -191,6 +200,8 @@ def main():
                 if youtube_id(e["url"]):
                     details.update(youtube=youtube_id(e["url"]),
                                    image=f"https://i.ytimg.com/vi/{youtube_id(e['url'])}/hqdefault.jpg")
+        if details.get("title"):
+            details["title"] = tidy_title(details["title"], e["url"])
         item.update({k: v for k, v in details.items() if v not in ("", None)})
         out.append(item)
     OUTPUT.parent.mkdir(exist_ok=True)
