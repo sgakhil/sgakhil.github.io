@@ -45,6 +45,7 @@ h1 { font-family: var(--serif); font-size: 2rem; font-weight: 700; line-height: 
 .sub-btn { display: inline-flex; align-items: center; gap: 0.4rem; background: none; border: none; padding: 0; font: inherit; font-weight: 600; color: var(--accent); cursor: pointer; }
 .sub-btn svg { width: 0.85em; height: 0.85em; fill: currentColor; }
 .sub-btn:hover { color: var(--accent-dark); }
+.sub-btn[aria-expanded="true"] { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px; }
 .sub-box { margin-top: 0.6rem; padding: 0.8rem 1rem; background: var(--bg-alt); border-radius: 6px; color: var(--text-light); }
 .sub-url { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 1rem; margin-top: 0.4rem; }
 .sub-url code { font-family: var(--mono); font-size: 0.8rem; color: var(--text); word-break: break-all; }
@@ -61,7 +62,6 @@ footer a { color: var(--text-light); }
 .wr-list { list-style: none; }
 .wr-list li { position: relative; display: grid; grid-template-columns: 3.2rem minmax(0, 1fr); gap: 0 0.9rem; padding: 0.85rem 0; border-bottom: 1px solid var(--border); }
 .wr-list li:last-child { border-bottom: none; }
-.wr-list:not(.all) li.extra { display: none; }
 .wr-when { font-family: var(--mono); font-size: 0.7rem; line-height: 1.3; color: var(--text-muted); padding-top: 0.35rem; text-transform: uppercase; letter-spacing: 0.06em; }
 .wr-when b { display: block; font-weight: 500; color: var(--accent); font-size: 0.8rem; letter-spacing: 0; }
 .wr-title { font-family: var(--serif); font-size: 1.08rem; line-height: 1.4; color: var(--text); padding-bottom: 2px; }
@@ -72,9 +72,32 @@ footer a { color: var(--text-light); }
 .wr-meta { font-size: 0.82rem; color: var(--text-muted); }
 .wr-note { font-family: var(--hand); font-size: 1.35rem; line-height: 1.15; color: var(--accent); margin-top: 0.3rem; transform: rotate(-1deg); transform-origin: left; }
 .wr-note::before { content: '↳ '; font-family: var(--sans); font-size: 0.9rem; opacity: 0.7; }
-.wr-more { display: inline-block; margin-top: 0.6rem; margin-left: 4.1rem; font-size: 0.9rem; }
 .wr-empty { font-family: var(--hand); font-size: 1.5rem; color: var(--text-light); }
 .wr-quotes { margin-top: 0.6rem; }
+.wr-quotes.open .wr-qmore { display: none; }
+.wr-search { margin: -1rem 0 2rem; }
+.wr-search input { width: 100%; font: inherit; font-size: 0.95rem; color: var(--text); background: transparent; border: none; border-bottom: 1px solid var(--border); padding: 0.4rem 0; outline: none; }
+.wr-search input:focus { border-bottom-color: var(--accent); }
+.wr-search input::placeholder { color: var(--text-muted); }
+.wr-tag { background: none; border: none; padding: 0; font: inherit; color: var(--text-muted); cursor: pointer; }
+.wr-tag:hover, .wr-tag.on { color: var(--accent); }
+.wr-tag.on { font-weight: 600; }
+.wr-tagbar { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; margin-top: 0.6rem; padding: 0.8rem 1rem; background: var(--bg-alt); border-radius: 6px; font-size: 0.86rem; }
+.sub-sep { color: var(--text-muted); margin: 0 0.6rem; }
+#tagBtn span { font-family: var(--mono); font-weight: 500; margin-right: 0.05rem; }
+.wr-status { margin: -1rem 0 1.6rem; font-size: 0.9rem; color: var(--text-light); }
+.wr-status b { color: var(--accent); font-weight: 600; }
+.wr-status .plain-btn { font-size: 0.9rem; color: var(--accent); font-weight: 600; }
+.wr-tagbar .wr-tag { color: var(--text-light); }
+.wr-tagbar .wr-tag:hover, .wr-tagbar .wr-tag.on { color: var(--accent); }
+.wr-tagbar .n { font-family: var(--mono); font-size: 0.68rem; color: var(--text-muted); margin-left: 0.2rem; }
+details.wr-year { margin-top: 0.4rem; }
+details.wr-year > summary { cursor: pointer; list-style: none; font-family: var(--mono); font-size: 0.78rem; color: var(--text-muted); padding: 0.5rem 0; border-bottom: 1px solid var(--border); }
+details.wr-year > summary::-webkit-details-marker { display: none; }
+details.wr-year > summary::before { content: '▸'; display: inline-block; width: 0.6rem; margin-right: 0.5rem; text-align: center; color: var(--accent); transition: transform 0.2s; }
+details.wr-year[open] > summary::before { transform: rotate(90deg); }
+details.wr-year > summary:hover { color: var(--accent); }
+details.wr-year > summary .n { opacity: 0.7; margin-left: 0.3rem; }
 .wr-quote { font-family: var(--serif); font-size: 0.97rem; line-height: 1.55; color: var(--text-light); border-left: 2px solid var(--accent); padding: 0.05rem 0 0.05rem 0.9rem; margin: 0.55rem 0 0; }
 .wr-quotes:not(.open) .wr-quote.more { display: none; }
 .wr-at { font-family: var(--mono); font-size: 0.72rem; white-space: nowrap; margin-left: 0.3rem; color: var(--text-muted); }
@@ -86,7 +109,7 @@ a.wr-at { color: var(--accent); }
   .wr-note { position: absolute; left: calc(100% + 2rem); top: 0.85rem; width: 210px; margin: 0; transform: rotate(-2deg); }
   .wr-note::before { content: '← '; }
 }
-@media print { .wr-quote.more { display: block !important; } .wr-qmore { display: none !important; } .wr-list li.extra { display: grid !important; } .wr-more { display: none !important; } .wr-note { position: static; width: auto; } }
+@media print { .wr-quote.more { display: block !important; } .wr-qmore, .wr-search, .wr-tagbar, .wr-status, #tagBtn, .sub-sep { display: none !important; } details.wr-year > ul { display: block !important; } .wr-note { position: static; width: auto; } }
 </style>
 </head>
 <body>
@@ -100,13 +123,17 @@ a.wr-at { color: var(--accent); }
   <h1>Watch &amp; read</h1>
   <p class="sub">Recordings and writing of mine, and things I keep coming back to.</p>
   <div class="subscribe">
-    <button type="button" class="sub-btn" id="subBtn" aria-expanded="false" aria-controls="subBox"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="3" cy="13" r="1.8"/><path d="M1.5 6.8a7.7 7.7 0 0 1 7.7 7.7M1.5 1.8a12.7 12.7 0 0 1 12.7 12.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Subscribe</button>
+    <button type="button" class="sub-btn" id="subBtn" aria-expanded="false" aria-controls="subBox"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="3" cy="13" r="1.8"/><path d="M1.5 6.8a7.7 7.7 0 0 1 7.7 7.7M1.5 1.8a12.7 12.7 0 0 1 12.7 12.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Subscribe</button><span class="sub-sep" id="tagSep" hidden aria-hidden="true">·</span><button type="button" class="sub-btn" id="tagBtn" hidden aria-expanded="false" aria-controls="wrTags"><span aria-hidden="true">#</span>Tags</button>
     <div class="sub-box" id="subBox" hidden>
       Paste this address into a feed reader (Feedly, Inoreader, NetNewsWire, Reeder…) to get each new addition.
       <div class="sub-url"><code id="feedUrl">https://sgakhil.github.io/shelf/feed.xml</code><button type="button" class="plain-btn" id="copyFeed">Copy</button></div>
     </div>
+    <div class="wr-tagbar" id="wrTags" hidden></div>
   </div>
+  <div class="wr-search" id="wrSearch" hidden><input type="search" placeholder="Search titles, notes and quotes" aria-label="Search the shelf"></div>
+  <p class="wr-status" id="wrStatus" hidden>Showing <b id="wrStatusTag"></b> · <button type="button" class="plain-btn" id="wrClear">show all</button></p>
   <div id="wrOut"></div>
+  <p class="wr-empty" id="wrNone" hidden>Nothing on the shelf matches that.</p>
   <p class="wr-empty" id="wrEmpty" hidden>Nothing on the shelf yet.</p>
 </main>
 
@@ -127,7 +154,16 @@ a.wr-at { color: var(--accent); }
 // Subscribe: show the feed address with a copy button
 (function () {
   const btn = document.getElementById('subBtn'), box = document.getElementById('subBox'), copy = document.getElementById('copyFeed');
-  btn.addEventListener('click', () => { box.hidden = !box.hidden; btn.setAttribute('aria-expanded', String(!box.hidden)); });
+  // Subscribe and Tags: a second click closes, and opening one closes the other
+  window.togglePanel = (b, panel) => {
+    const open = panel.hidden;
+    document.querySelectorAll('.subscribe .sub-btn').forEach(x => {
+      const p = document.getElementById(x.getAttribute('aria-controls'));
+      if (p) p.hidden = true; x.setAttribute('aria-expanded', 'false');
+    });
+    panel.hidden = !open; b.setAttribute('aria-expanded', String(open));
+  };
+  btn.addEventListener('click', () => togglePanel(btn, box));
   copy.addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(document.getElementById('feedUrl').textContent); copy.textContent = 'Copied'; }
     catch (e) { copy.textContent = 'Select and copy'; }
@@ -137,7 +173,6 @@ a.wr-at { color: var(--accent); }
 
 // ── Watch & read: reads links.txt (your list) and assets/links.json (details filled in by GitHub) ──
 {
-  const SHOW = 20;
   const esc = x => String(x ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const ytId = u => (u.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([\w-]{11})/) || [])[1];
   const host = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return u; } };
@@ -159,7 +194,7 @@ a.wr-at { color: var(--accent); }
       if (!l || l.startsWith('#')) continue;
       if (l.startsWith('>')) {
         if (!out.length) continue;
-        let q = l.replace(/^>\s*/, ''), at = '';
+        let q = l.replace(/^>+\s*/, ''), at = '';
         const m = q.match(/\s@\s*([^@]+)$/);
         if (m) { at = m[1].trim(); q = q.slice(0, m.index).trim(); }
         q = q.replace(/^["“]+|["”]+$/g, '').trim();
@@ -168,7 +203,10 @@ a.wr-at { color: var(--accent); }
       }
       const mine = /^me\s*:/i.test(l); l = l.replace(/^me\s*:\s*/i, '');
       const [url, ...rest] = l.split('|');
-      if (/^https?:\/\//i.test(url.trim())) out.push({ url: url.trim(), mine, note: rest.join('|').trim(), quotes: [] });
+      // #words in the note are tags
+      const tags = [];
+      const note = rest.join('|').replace(/(^|\s)#(\p{L}[\p{L}\p{N}_-]*)/gu, (_, sp, t) => { const k = t.toLowerCase(); if (!tags.includes(k)) tags.push(k); return ''; }).trim();
+      if (/^https?:\/\//i.test(url.trim())) out.push({ url: url.trim(), mine, note, tags, quotes: [] });
     }
     return out;
   };
@@ -195,20 +233,27 @@ a.wr-at { color: var(--accent); }
     const meta = esc(d.author && d.author !== site ? `${site} · ${d.author}` : site);
     const t = d.added && new Date(d.added + 'T12:00:00'), ok = t && !isNaN(t);
     const when = `<div class="wr-when" title="${vid ? 'Watch' : 'Read'}"><b aria-hidden="true">${vid ? '▶' : '¶'}</b>${ok ? t.toLocaleDateString('en-US', { month: 'short' }) + '<br>' + t.getFullYear() : ''}</div>`;
-    return `<li${i >= SHOW ? ' class="extra"' : ''}>
+    return `<li data-tags="${esc(x.tags.join(' '))}">
       ${when}
       <div>
         <a class="wr-title" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(title)}</a>
-        <div class="wr-meta">${meta}</div>
+        <div class="wr-meta">${meta}${x.tags.length ? ' · ' + x.tags.map(t => `<button type="button" class="wr-tag" data-tag="${esc(t)}">#${esc(t)}</button>`).join(' ') : ''}</div>
         ${x.note ? `<div class="wr-note">${esc(x.note)}</div>` : ''}
         ${quotes(x, vid)}
       </div>
     </li>`;
   }
 
+  // within a group, one fold per year (the newest open); a single year needs no fold
+  const yearOf = x => { const a = x.details && x.details.added; return a ? a.slice(0, 4) : String(new Date().getFullYear()); };
   function group(heading, items) {
-    const more = items.length > SHOW ? `<a href="#" class="wr-more" data-more>Show all ${items.length}</a>` : '';
-    return `<div class="wr-group">${heading ? `<h2>${heading} <span class="n">${items.length}</span></h2>` : ''}<ul class="wr-list">${items.map(row).join('')}</ul>${more}</div>`;
+    const years = [];
+    items.forEach(x => { const y = yearOf(x); let b = years.find(b => b.y === y); if (!b) years.push(b = { y, items: [] }); b.items.push(x); });
+    years.sort((a, b) => b.y.localeCompare(a.y));
+    const list = xs => `<ul class="wr-list">${xs.map(x => row(x, 0)).join('')}</ul>`;
+    const body = years.length < 2 ? list(items) : years.map((b, i) =>
+      `<details class="wr-year"${i === 0 ? ' open' : ''}><summary>${b.y} <span class="n">${b.items.length}</span></summary>${list(b.items)}</details>`).join('');
+    return `<div class="wr-group">${heading ? `<h2>${heading} <span class="n">${items.length}</span></h2>` : ''}${body}</div>`;
   }
 
   function show(items) {
@@ -216,12 +261,57 @@ a.wr-at { color: var(--accent); }
     const out = document.getElementById('wrOut');
     const mine = items.filter(x => x.mine), rec = items.filter(x => !x.mine);
     out.innerHTML = mine.length && rec.length ? group('By me', mine) + group('Recommended', rec) : group('', items);
+    const box = document.getElementById('wrSearch'), input = box.querySelector('input'), none = document.getElementById('wrNone');
+    const bar = document.getElementById('wrTags'), tagBtn = document.getElementById('tagBtn');
+    const status = document.getElementById('wrStatus'), statusTag = document.getElementById('wrStatusTag');
+    document.getElementById('wrClear').addEventListener('click', () => { tag = ''; apply(); });
+    const lis = [...out.querySelectorAll('.wr-list > li')];
+    const folds = [...out.querySelectorAll('details.wr-year')], wasOpen = folds.map(d => d.open);
+    const norm = t => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+    lis.forEach(li => { li.dataset.text = norm(li.textContent); });
+    let tag = '';
+
+    // one filter for search words and the chosen tag
+    function apply() {
+      const words = box.hidden ? [] : norm(input.value).split(/\s+/).filter(Boolean);
+      const res = words.map(w => new RegExp('(^|[^a-z0-9])' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+      const on = words.length > 0 || !!tag;
+      let shown = 0;
+      lis.forEach(li => {
+        const hit = res.every(r => r.test(li.dataset.text)) && (!tag || li.dataset.tags.split(' ').includes(tag));
+        li.hidden = !hit; if (hit) shown++;
+        const qs = li.querySelector('.wr-quotes');
+        if (qs && words.length && hit) [...qs.querySelectorAll('.wr-quote.more')].some(q => res.some(r => r.test(norm(q.textContent)))) && qs.classList.add('open');
+      });
+      folds.forEach((d, i) => { d.open = on ? true : wasOpen[i]; d.hidden = on && !d.querySelector('li:not([hidden])'); });
+      out.querySelectorAll('.wr-group').forEach(g => { g.hidden = on && !g.querySelector('li:not([hidden])'); });
+      none.hidden = !(on && !shown);
+      bar.querySelectorAll('[data-tag]').forEach(b => b.classList.toggle('on', b.dataset.tag === tag));
+      status.hidden = !tag; statusTag.textContent = '#' + tag;
+      out.querySelectorAll('.wr-tag').forEach(b => b.classList.toggle('on', b.dataset.tag === tag));
+    }
+    const pick = t => { tag = tag === t ? '' : t; apply(); };
+
+    // tag row: every tag in use, most used first
+    const counts = {};
+    items.forEach(x => x.tags.forEach(t => { counts[t] = (counts[t] || 0) + 1; }));
+    const all = Object.keys(counts).sort((a, b) => counts[b] - counts[a] || a.localeCompare(b));
+    if (all.length) {
+      bar.innerHTML = all.map(t => `<button type="button" class="wr-tag" data-tag="${esc(t)}">#${esc(t)}<span class="n">${counts[t]}</span></button>`).join('');
+      tagBtn.hidden = document.getElementById('tagSep').hidden = false;
+      tagBtn.addEventListener('click', () => togglePanel(tagBtn, bar));
+      bar.addEventListener('click', e => { const b = e.target.closest('[data-tag]'); if (b) pick(b.dataset.tag); });
+    }
+
     out.addEventListener('click', e => {
       const q = e.target.closest('[data-q]');
       if (q) { q.parentElement.classList.add('open'); q.remove(); return; }
-      const m = e.target.closest('[data-more]'); if (!m) return;
-      e.preventDefault(); m.previousElementSibling.classList.add('all'); m.remove();
+      const t = e.target.closest('[data-tag]');
+      if (t) { pick(t.dataset.tag); if (tag) status.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
     });
+
+    // search box once the shelf is long enough to need it
+    if (items.length >= 8) { box.hidden = false; input.addEventListener('input', apply); }
   }
 
   Promise.all([
