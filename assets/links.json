@@ -1,0 +1,28 @@
+[
+ {
+  "url": "https://www.youtube.com/watch?v=gDjDWA4XUkI",
+  "added": "2026-12-04",
+  "kind": "video",
+  "youtube": "gDjDWA4XUkI",
+  "title": "Habermas on Modernity & Postmodernity (1984)",
+  "site": "YouTube",
+  "author": "Philosophy Overdose",
+  "image": "https://i.ytimg.com/vi/gDjDWA4XUkI/hqdefault.jpg"
+ },
+ {
+  "url": "https://en.wikipedia.org/wiki/On_Certainty",
+  "added": "2026-12-04",
+  "kind": "article",
+  "title": "On Certainty - Wikipedia",
+  "site": "en.wikipedia.org",
+  "image": "https://upload.wikimedia.org/wikipedia/en/c/c0/On_Certainty.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled",
+  "icon": "https://en.wikipedia.org/static/apple-touch/wikipedia.png"
+ },
+ {
+  "url": "https://www.nytimes.com/video/opinion/100000011302829/what-does-it-actually-mean-to-write-like-a-human.html",
+  "added": "2026-12-04",
+  "kind": "article",
+  "site": "nytimes.com",
+  "error": true
+ }
+]
