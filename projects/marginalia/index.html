@@ -1,1 +1,221 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marginalia — Akhil S. G.</title>
+<meta name="description" content="A Linux desktop app that brings back one paper a day from your Zotero library and prepares you to read it, with a language model running on your own machine.">
+<link rel="canonical" href="https://sgakhil.github.io/projects/marginalia/">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23B71C1C'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='30' fill='white'%3ESG%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Akhil S. G.">
+<meta property="og:title" content="Marginalia: A local-first reading companion for academic research">
+<meta property="og:description" content="A Linux desktop app that brings back one paper a day from your Zotero library and prepares you to read it, with a language model running on your own machine.">
+<meta property="og:url" content="https://sgakhil.github.io/projects/marginalia/">
+<meta property="og:image" content="https://raw.githubusercontent.com/sgakhil/marginalia/main/assets/paper.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&family=Source+Sans+3:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --serif: 'Source Serif 4', Georgia, serif;
+  --sans: 'Source Sans 3', system-ui, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
+[data-theme="light"] { --bg: #ffffff; --text: #2c3e50; --text-light: #52606d; --text-muted: #8a96a3; --accent: #B71C1C; --accent-dark: #8B0000; --border: #e6e9ee; --bg-alt: #f7f7f6; }
+[data-theme="dark"]  { --bg: #1a1f2e; --text: #dbe0e8; --text-light: #a3aebc; --text-muted: #7a879a; --accent: #E0453F; --accent-dark: #F06A64; --border: #2d3548; --bg-alt: #222838; }
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { font-family: var(--sans); font-size: 17px; line-height: 1.65; background: var(--bg); color: var(--text); transition: background 0.3s, color 0.3s; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--accent-dark); text-decoration: underline; text-underline-offset: 3px; }
+.wrap { max-width: 720px; margin: 0 auto; padding: 0 1.5rem; }
+.top { display: flex; justify-content: space-between; align-items: baseline; padding-top: 1.75rem; font-size: 0.9rem; }
+.top a { color: var(--text-light); }
+.top a:hover { color: var(--accent); }
+.plain-btn { background: none; border: none; padding: 0; font: inherit; font-size: 0.9rem; color: var(--text-muted); cursor: pointer; }
+.plain-btn:hover { color: var(--accent); }
+main { padding-top: 3.5rem; padding-bottom: 3rem; }
+h1 { font-family: var(--serif); font-size: 2rem; font-weight: 700; line-height: 1.2; margin-bottom: 0.4rem; }
+.sub { color: var(--text-light); margin-bottom: 2.5rem; }
+h2 { font-family: var(--serif); font-size: 1.25rem; font-weight: 600; margin: 2.5rem 0 0.5rem; }
+footer { padding-top: 1.5rem; padding-bottom: 2.5rem; border-top: 1px solid var(--border); font-size: 0.85rem; color: var(--text-muted); }
+footer a { color: var(--text-light); }
+@media print { .plain-btn { display: none; } }
 
+/* ─────────── PROJECT PAGE ─────────── */
+.sub { margin-bottom: 1.2rem; font-family: var(--serif); font-style: italic; }
+.intro { margin-bottom: 0.9rem; }
+.meta { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 2.25rem; }
+.meta a { font-weight: 600; }
+p + p, .side p + p { margin-top: 0.9rem; }
+figure { margin: 0; }
+.shot { display: block; width: 100%; padding: 0; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; background: var(--bg-alt); cursor: zoom-in; }
+.shot:hover { border-color: var(--text-muted); }
+.shot img { display: block; width: 100%; height: auto; }
+.shot.pad { padding: 0.75rem; background: #fff; width: auto; }
+.shot.pad img { width: auto; max-width: 100%; max-height: 360px; }
+figcaption { font-size: 0.84rem; color: var(--text-muted); margin-top: 0.4rem; }
+.hero { margin-bottom: 1rem; }
+.gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 1.25rem; margin-top: 1.2rem; }
+.side { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1.5rem; align-items: start; }
+dl dt { font-weight: 600; margin-top: 0.9rem; }
+dl dd { color: var(--text-light); }
+ul.plain { padding-left: 1.2rem; }
+ul.plain li { margin-bottom: 0.35rem; }
+ul.plain li::marker { color: var(--text-muted); }
+table { border-collapse: collapse; width: 100%; font-size: 0.92rem; margin: 0.8rem 0 1rem; }
+th, td { text-align: left; padding: 0.4rem 0.8rem 0.4rem 0; border-bottom: 1px solid var(--border); }
+th { font-weight: 600; color: var(--text-light); }
+.code { position: relative; margin: 0.8rem 0 1rem; }
+.code pre { font-family: var(--mono); font-size: 0.8rem; line-height: 1.6; background: var(--bg-alt); border-radius: 4px; padding: 0.9rem 1rem; overflow-x: auto; }
+.code pre .c { color: var(--text-muted); }
+.copy { position: absolute; top: 0.4rem; right: 0.5rem; background: none; border: none; font: inherit; font-size: 0.78rem; color: var(--text-muted); cursor: pointer; }
+.copy:hover { color: var(--accent); }
+code { font-family: var(--mono); font-size: 0.85em; }
+.next { margin-top: 3rem; }
+dialog.lightbox { border: none; padding: 0; background: transparent; max-width: 96vw; max-height: 94vh; margin: auto; }
+dialog.lightbox::backdrop { background: rgba(10, 12, 18, 0.88); }
+dialog.lightbox img { display: block; max-width: 96vw; max-height: 88vh; width: auto; height: auto; border-radius: 4px; background: #fff; }
+dialog.lightbox p { color: #e6e9ee; font-size: 0.85rem; text-align: center; margin-top: 0.5rem; }
+dialog.lightbox button { position: fixed; top: 0.75rem; right: 1.1rem; background: none; border: none; color: #fff; font-size: 2rem; line-height: 1; cursor: pointer; }
+@media (max-width: 640px) { .gallery, .side { grid-template-columns: minmax(0, 1fr); } }
+@media print { .copy, dialog { display: none !important; } .shot { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a href="/#projects">← Akhil S. G.</a>
+  <button type="button" class="plain-btn" id="themeToggle">Dark mode</button>
+</header>
+<main>
+
+<h1>Marginalia</h1>
+<p class="sub">A local-first reading companion for academic research</p>
+<p class="intro">A small Linux desktop app that connects your Zotero library to a language model running on your own machine. It brings back one paper a day from what you already own and prepares you to read it: questions to carry into the full text, your own notes on it, and related papers already in your library. It works alongside Zotero, not instead of it, and nothing leaves your computer.</p>
+<p class="meta"><a href="https://github.com/sgakhil/marginalia" target="_blank" rel="noopener">GitHub</a> · <a href="#install">Install</a> · Python, 2026. Zotero, Ollama, Obsidian. Runs fully offline.</p>
+
+<figure class="hero">
+  <button type="button" class="shot" aria-label="Enlarge: Marginalia&#x27;s paper view: today&#x27;s paper with its abstract, reading actions and publication details"><img src="https://raw.githubusercontent.com/sgakhil/marginalia/main/assets/paper.png" alt="Marginalia&#x27;s paper view: today&#x27;s paper with its abstract, reading actions and publication details" loading="lazy"></button>
+  <figcaption>Today's paper, with its abstract, Info grid and reading actions.</figcaption>
+</figure>
+
+<section id="why">
+  <h2>Why the name</h2>
+  <div class="prose">
+    <p><em>Marginalia</em> are the notes, questions and objections readers leave in the margins of books. They are traces of a reader's encounter with a text: an argument challenged, a connection made, an idea worth coming back to. They are not the text itself, but the reader's engagement with it.</p>
+    <p>That's the intention here. The app sits in the margins of academic reading, helping you find papers, return to ideas and work through arguments. It is not meant to replace your judgement, or the reading.</p>
+  </div>
+  <p style="margin-top:0.9rem"><em>Why questions, not summaries?</em> A small local model working from an abstract writes thin, sometimes wrong summaries, and a summary quietly competes with reading the paper. A question costs nothing if it's slightly off: your reading answers it. So the model only does what it does well.</p>
+</section>
+
+<section id="what">
+  <h2>What it does</h2>
+  <dl><dt>Paper of the Day</dt><dd>One paper each day, fixed for the day: mostly ones you've never had, some from your reading list, a few you read a while ago. Skip a day and it simply goes back to the pool. No backlog, no guilt pile.</dd><dt>A reading companion</dt><dd>Three or four questions to carry into the full text and the terms to pin down, written from the abstract. Tick each one off as your reading answers it.</dd><dt>Related in your library</dt><dd>Papers you already own with the closest abstracts, ranked by a small local embedding model, with your own Zotero links first.</dd><dt>Your notes, where they are</dt><dd>Highlight and note counts from Zotero, and a link to your Obsidian note. Marginalia points to your notes rather than copying them.</dd><dt>Discover</dt><dd>Shelves of five papers to wander through: Anywhere, Near Today's Paper, Forgotten, or In a Collection.</dd><dt>Notes from Obsidian</dt><dd>A Note of the Day from the folders you choose, flagging the ones that look unfinished and showing the papers they cite.</dd><dt>Reading is something you say</dt><dd>Seeing a paper never counts as reading it. When your highlights or reading time suggest you've read it, Marginalia asks, but never marks it for you.</dd><dt>Book of the Month</dt><dd>Books are bigger projects, so they get their own slot: one book or thesis a month, with nothing to track.</dd></dl>
+</section>
+
+<section id="look">
+  <h2>A look around</h2>
+  <div class="gallery">
+    <figure class="">
+  <button type="button" class="shot" aria-label="Enlarge: Companion: reading questions, your notes and related papers"><img src="https://raw.githubusercontent.com/sgakhil/marginalia/main/assets/companion.png" alt="Companion: reading questions, your notes and related papers" loading="lazy"></button>
+  <figcaption>Companion: questions before you read, your notes, related papers.</figcaption>
+</figure>
+    <figure class="">
+  <button type="button" class="shot" aria-label="Enlarge: Discover: a shelf of five papers"><img src="https://raw.githubusercontent.com/sgakhil/marginalia/main/assets/discover.png" alt="Discover: a shelf of five papers" loading="lazy"></button>
+  <figcaption>Discover: a shelf of five papers to wander through.</figcaption>
+</figure>
+    <figure class="">
+  <button type="button" class="shot" aria-label="Enlarge: Notes: a note of the day from Obsidian"><img src="https://raw.githubusercontent.com/sgakhil/marginalia/main/assets/notes.png" alt="Notes: a note of the day from Obsidian" loading="lazy"></button>
+  <figcaption>Notes: a note of the day from your Obsidian vault.</figcaption>
+</figure>
+    <figure class="">
+  <button type="button" class="shot" aria-label="Enlarge: Reading history: one paper a day"><img src="https://raw.githubusercontent.com/sgakhil/marginalia/main/assets/history.png" alt="Reading history: one paper a day" loading="lazy"></button>
+  <figcaption>Reading history: only what you engaged with.</figcaption>
+</figure>
+  </div>
+  <div class="side" style="margin-top:1.5rem">
+    <div class="prose">
+      <p><strong>In the top bar.</strong> An optional GNOME Shell extension shows today's paper, your one-line takeaway and the week at a glance, with <em>Mark as Read</em>, <em>Open PDF</em> and <em>Discover</em> one click away.</p>
+      <p>The interface follows Zotero's own design, so it feels at home next to it, in light and dark. Screenshots hide personal details: collection names, the vault, and note titles and contents.</p>
+    </div>
+    <figure class="">
+  <button type="button" class="shot pad" aria-label="Enlarge: The top-bar menu"><img src="https://raw.githubusercontent.com/sgakhil/marginalia/main/assets/topbar.png" alt="The top-bar menu" loading="lazy"></button>
+</figure>
+  </div>
+</section>
+
+<section id="local">
+  <h2>Stays on your machine</h2>
+  <ul class="plain">
+    <li>Talks only to Zotero and Ollama on <code>localhost</code>. Your library, PDFs and reading history never leave your computer.</li>
+    <li>Never changes or deletes anything in Zotero, and only reads your Obsidian vault.</li>
+    <li>Your reading history and caches are personal files, kept out of Git.</li>
+  </ul>
+</section>
+
+<section id="install">
+  <h2>Install</h2>
+  <p>You'll need Linux (tested on Debian with GNOME), Python 3.9+, GTK 4, Zotero 7 with its local API switched on (Settings → Advanced → <em>Allow other applications on this computer to communicate with Zotero</em>), and Ollama.</p>
+  <div class="code"><pre><span class="c"># Debian / Ubuntu packages (Fedora and Arch are in the README)
+</span>sudo apt install python3 python3-gi gir1.2-gtk-4.0 python3-requests
+
+<span class="c"># The two local models
+</span>ollama pull qwen3:8b
+ollama pull nomic-embed-text
+
+<span class="c"># Get it and run it
+</span>git clone https://github.com/sgakhil/marginalia.git
+cd marginalia
+python3 marginalia.py
+
+<span class="c"># Optional: app menu entry and top-bar extension
+</span>./install.sh</pre></div>
+  <p>Settings, keyboard shortcuts and troubleshooting are in the <a href="https://github.com/sgakhil/marginalia#readme" target="_blank" rel="noopener">README</a>. Marginalia is an early, personal research tool that I use daily; issues and suggestions are welcome.</p>
+</section>
+
+<p class="next">Next: <a href="/projects/dreamon/">DreamON</a>, a quiet room for deep work on GNOME.</p>
+
+</main>
+<footer><a href="/#projects">All projects</a> · MIT licence</footer>
+</div>
+<dialog class="lightbox" id="lightbox" aria-label="Screenshot"><button type="button" aria-label="Close">×</button><img alt=""><p></p></dialog>
+
+<script>
+(function () {
+  const root = document.documentElement, btn = document.getElementById('themeToggle');
+  function apply(t) { root.dataset.theme = t; btn.textContent = t === 'dark' ? 'Light mode' : 'Dark mode'; }
+  try { const saved = localStorage.getItem('theme'); if (saved) apply(saved); } catch (e) {}
+  btn.addEventListener('click', () => {
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark'; apply(next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+  });
+
+  // Screenshots open full size
+  const box = document.getElementById('lightbox'), boxImg = box.querySelector('img'), boxCap = box.querySelector('p');
+  document.querySelectorAll('.shot').forEach(b => b.addEventListener('click', () => {
+    const img = b.querySelector('img');
+    boxImg.src = img.src; boxImg.alt = img.alt;
+    const cap = b.closest('figure') && b.closest('figure').querySelector('figcaption');
+    boxCap.textContent = cap ? cap.textContent : '';
+    box.showModal();
+  }));
+  box.addEventListener('click', e => { if (e.target !== boxImg) box.close(); });
+
+  // Copy buttons on code blocks
+  document.querySelectorAll('.code').forEach(c => {
+    const btn = document.createElement('button'); btn.className = 'copy'; btn.type = 'button'; btn.textContent = 'Copy';
+    btn.addEventListener('click', async () => {
+      const text = [...c.querySelector('pre').childNodes].filter(n => !(n.classList && n.classList.contains('c'))).map(n => n.textContent).join('').replace(/\n{2,}/g, '\n').trim();
+      try { await navigator.clipboard.writeText(text); btn.textContent = 'Copied'; } catch (e) { btn.textContent = 'Select & copy'; }
+      setTimeout(() => btn.textContent = 'Copy', 1600);
+    });
+    c.appendChild(btn);
+  });
+})();
+</script>
+
+</body>
+</html>
