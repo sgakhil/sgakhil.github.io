@@ -1,1 +1,233 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DreamON — Akhil S. G.</title>
+<meta name="description" content="A GNOME top-bar extension that keeps only one practice&#x27;s apps on screen for a sitting, and a companion app that shows what the practice adds up to.">
+<link rel="canonical" href="https://sgakhil.github.io/projects/dreamon/">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23B71C1C'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='30' fill='white'%3ESG%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Akhil S. G.">
+<meta property="og:title" content="DreamON: A quiet room for deep work on GNOME">
+<meta property="og:description" content="A GNOME top-bar extension that keeps only one practice&#x27;s apps on screen for a sitting, and a companion app that shows what the practice adds up to.">
+<meta property="og:url" content="https://sgakhil.github.io/projects/dreamon/">
+<meta property="og:image" content="https://raw.githubusercontent.com/sgakhil/dreamon/main/assets/today-light-dark.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&family=Source+Sans+3:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --serif: 'Source Serif 4', Georgia, serif;
+  --sans: 'Source Sans 3', system-ui, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
+[data-theme="light"] { --bg: #ffffff; --text: #2c3e50; --text-light: #52606d; --text-muted: #8a96a3; --accent: #B71C1C; --accent-dark: #8B0000; --border: #e6e9ee; --bg-alt: #f7f7f6; }
+[data-theme="dark"]  { --bg: #1a1f2e; --text: #dbe0e8; --text-light: #a3aebc; --text-muted: #7a879a; --accent: #E0453F; --accent-dark: #F06A64; --border: #2d3548; --bg-alt: #222838; }
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { font-family: var(--sans); font-size: 17px; line-height: 1.65; background: var(--bg); color: var(--text); transition: background 0.3s, color 0.3s; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--accent-dark); text-decoration: underline; text-underline-offset: 3px; }
+.wrap { max-width: 720px; margin: 0 auto; padding: 0 1.5rem; }
+.top { display: flex; justify-content: space-between; align-items: baseline; padding-top: 1.75rem; font-size: 0.9rem; }
+.top a { color: var(--text-light); }
+.top a:hover { color: var(--accent); }
+.plain-btn { background: none; border: none; padding: 0; font: inherit; font-size: 0.9rem; color: var(--text-muted); cursor: pointer; }
+.plain-btn:hover { color: var(--accent); }
+main { padding-top: 3.5rem; padding-bottom: 3rem; }
+h1 { font-family: var(--serif); font-size: 2rem; font-weight: 700; line-height: 1.2; margin-bottom: 0.4rem; }
+.sub { color: var(--text-light); margin-bottom: 2.5rem; }
+h2 { font-family: var(--serif); font-size: 1.25rem; font-weight: 600; margin: 2.5rem 0 0.5rem; }
+footer { padding-top: 1.5rem; padding-bottom: 2.5rem; border-top: 1px solid var(--border); font-size: 0.85rem; color: var(--text-muted); }
+footer a { color: var(--text-light); }
+@media print { .plain-btn { display: none; } }
 
+/* ─────────── PROJECT PAGE ─────────── */
+.sub { margin-bottom: 1.2rem; font-family: var(--serif); font-style: italic; }
+.intro { margin-bottom: 0.9rem; }
+.meta { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 2.25rem; }
+.meta a { font-weight: 600; }
+p + p, .side p + p { margin-top: 0.9rem; }
+figure { margin: 0; }
+.shot { display: block; width: 100%; padding: 0; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; background: var(--bg-alt); cursor: zoom-in; }
+.shot:hover { border-color: var(--text-muted); }
+.shot img { display: block; width: 100%; height: auto; }
+.shot.pad { padding: 0.75rem; background: #fff; width: auto; }
+.shot.pad img { width: auto; max-width: 100%; max-height: 360px; }
+figcaption { font-size: 0.84rem; color: var(--text-muted); margin-top: 0.4rem; }
+.hero { margin-bottom: 1rem; }
+.gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 1.25rem; margin-top: 1.2rem; }
+.side { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1.5rem; align-items: start; }
+dl dt { font-weight: 600; margin-top: 0.9rem; }
+dl dd { color: var(--text-light); }
+ul.plain { padding-left: 1.2rem; }
+ul.plain li { margin-bottom: 0.35rem; }
+ul.plain li::marker { color: var(--text-muted); }
+table { border-collapse: collapse; width: 100%; font-size: 0.92rem; margin: 0.8rem 0 1rem; }
+th, td { text-align: left; padding: 0.4rem 0.8rem 0.4rem 0; border-bottom: 1px solid var(--border); }
+th { font-weight: 600; color: var(--text-light); }
+.code { position: relative; margin: 0.8rem 0 1rem; }
+.code pre { font-family: var(--mono); font-size: 0.8rem; line-height: 1.6; background: var(--bg-alt); border-radius: 4px; padding: 0.9rem 1rem; overflow-x: auto; }
+.code pre .c { color: var(--text-muted); }
+.copy { position: absolute; top: 0.4rem; right: 0.5rem; background: none; border: none; font: inherit; font-size: 0.78rem; color: var(--text-muted); cursor: pointer; }
+.copy:hover { color: var(--accent); }
+code { font-family: var(--mono); font-size: 0.85em; }
+.next { margin-top: 3rem; }
+dialog.lightbox { border: none; padding: 0; background: transparent; max-width: 96vw; max-height: 94vh; margin: auto; }
+dialog.lightbox::backdrop { background: rgba(10, 12, 18, 0.88); }
+dialog.lightbox img { display: block; max-width: 96vw; max-height: 88vh; width: auto; height: auto; border-radius: 4px; background: #fff; }
+dialog.lightbox p { color: #e6e9ee; font-size: 0.85rem; text-align: center; margin-top: 0.5rem; }
+dialog.lightbox button { position: fixed; top: 0.75rem; right: 1.1rem; background: none; border: none; color: #fff; font-size: 2rem; line-height: 1; cursor: pointer; }
+@media (max-width: 640px) { .gallery, .side { grid-template-columns: minmax(0, 1fr); } }
+@media print { .copy, dialog { display: none !important; } .shot { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a href="/#projects">← Akhil S. G.</a>
+  <button type="button" class="plain-btn" id="themeToggle">Dark mode</button>
+</header>
+<main>
+
+<h1>DreamON</h1>
+<p class="sub">A quiet room for deep work on GNOME</p>
+<p class="intro">A top-bar extension that keeps only one practice's apps on screen for a sitting: reading in Zotero and Obsidian, or writing and reviewing in Google Docs. Everything else waits until the bell. A companion app shows what the practice adds up to: sittings, pages read, streaks, and the distractions that pulled at you.</p>
+<p class="meta"><a href="https://github.com/sgakhil/dreamon" target="_blank" rel="noopener">GitHub</a> · <a href="#install">Install</a> · JavaScript and Python, 2026. GNOME Shell 50, Zotero. Runs fully offline.</p>
+
+<figure class="hero">
+  <button type="button" class="shot" aria-label="Enlarge: DreamON&#x27;s Today page in light and dark, with the day&#x27;s ensō and a button to begin a sitting"><img src="https://raw.githubusercontent.com/sgakhil/dreamon/main/assets/today-light-dark.png" alt="DreamON&#x27;s Today page in light and dark, with the day&#x27;s ensō and a button to begin a sitting" loading="lazy"></button>
+  <figcaption>The Today page in light and dark. Each day's ensō closes when the day's practice reaches two hours.</figcaption>
+</figure>
+
+<section id="sitting">
+  <h2>A sitting</h2>
+  <div class="side">
+    <div>
+      <p class="prose">Pick a practice and a length from the ensō in the top bar. For that sitting, only the practice's apps stay on screen.</p>
+      <table>
+        <thead><tr><th>Practice</th><th>Allowed</th><th>Watched tabs</th></tr></thead>
+        <tbody>
+          <tr><td>Reading</td><td>Zotero, Obsidian</td><td>—</td></tr>
+          <tr><td>Writing</td><td>Zotero, Firefox</td><td>Google Docs only</td></tr>
+          <tr><td>Reviewing</td><td>Zotero, Firefox</td><td>Google Docs only</td></tr>
+        </tbody>
+      </table>
+      <ul class="plain">
+        <li>Any other window is minimised as soon as it appears, and focus goes back to your work.</li>
+        <li>The overview and app grid close as soon as they open. Notifications stay quiet.</li>
+        <li>An off-task browser tab is covered after about a second and a half. The tab bar stays clear, so you can click back.</li>
+        <li>The top bar shows the ensō and the minutes left. The sitting ends with a bell, on its own timer, and survives lock, logout and reboot.</li>
+      </ul>
+    </div>
+    <figure class="">
+  <button type="button" class="shot pad" aria-label="Enlarge: The ensō menu in the top bar"><img src="https://raw.githubusercontent.com/sgakhil/dreamon/main/assets/menu.png" alt="The ensō menu in the top bar" loading="lazy"></button>
+</figure>
+  </div>
+</section>
+
+<section id="leaving">
+  <h2>Leaving early</h2>
+  <p class="prose">How you can leave is set before a sitting begins, and fixed once it does. Nothing, not even the app, can end a sitting for you.</p>
+  <dl><dt>Write a sentence</dt><dd>The default. Type <em>“I choose to set down my writing before the bell.”</em> It is shown as a label, so it can't be copied and pasted.</dd><dt>Sit with it, then leave</dt><dd>Wait sixty seconds (or however long you set) before the Leave button works.</dd><dt>Stay until the bell</dt><dd>No early exit at all.</dd><dt>A day without YouTube</dt><dd>Declare a No YouTube day and any tab with YouTube in its title is covered until midnight, during sittings and between them. A declared day can't be taken back.</dd></dl>
+</section>
+
+<section id="app">
+  <h2>The app</h2>
+  <p class="prose">The ensō is its measure: a sitting's ensō draws itself as the sitting goes on. Above it, one line a day from a list you keep yourself, with its author and source. Five pages: Today, Practice, Reading, Distractions and History.</p>
+  <div class="gallery">
+    <figure class="">
+  <button type="button" class="shot" aria-label="Enlarge: Practice: the week as ensō and an eighteen-week calendar"><img src="https://raw.githubusercontent.com/sgakhil/dreamon/main/assets/practice.png" alt="Practice: the week as ensō and an eighteen-week calendar" loading="lazy"></button>
+  <figcaption>Practice: the week as ensō, an eighteen-week calendar, streaks.</figcaption>
+</figure>
+    <figure class="">
+  <button type="button" class="shot" aria-label="Enlarge: Reading: pages, time with the page and papers, titles blurred"><img src="https://raw.githubusercontent.com/sgakhil/dreamon/main/assets/reading.png" alt="Reading: pages, time with the page and papers, titles blurred" loading="lazy"></button>
+  <figcaption>Reading: pages, pace, and the papers you sat with.</figcaption>
+</figure>
+    <figure class="">
+  <button type="button" class="shot" aria-label="Enlarge: Distractions: what pulled at you, and No YouTube days"><img src="https://raw.githubusercontent.com/sgakhil/dreamon/main/assets/distractions.png" alt="Distractions: what pulled at you, and No YouTube days" loading="lazy"></button>
+  <figcaption>Distractions: what pulled at you, and No YouTube days.</figcaption>
+</figure>
+    <figure class="">
+  <button type="button" class="shot" aria-label="Enlarge: History: every sitting, day by day"><img src="https://raw.githubusercontent.com/sgakhil/dreamon/main/assets/history.png" alt="History: every sitting, day by day" loading="lazy"></button>
+  <figcaption>History: every sitting, day by day.</figcaption>
+</figure>
+  </div>
+</section>
+
+<section id="local">
+  <h2>Stays on your machine</h2>
+  <div class="side">
+    <ul class="plain">
+      <li>The extension keeps its log in <code>~/.local/share/dreamon/</code>, one line per sitting. The app reads that log.</li>
+      <li>Its only other source is Zotero's local API on <code>127.0.0.1</code>, for paper titles. Pages read come from the Ethereal Style plugin's reading-progress file, which DreamON only reads.</li>
+      <li>Practices, allowed apps, sitting lengths, watched browsers and No-site days are all set in Settings. Apps match by window class, so native, Flatpak and Snap installs all work.</li>
+    </ul>
+    <figure class="">
+  <button type="button" class="shot pad" aria-label="Enlarge: DreamON settings"><img src="https://raw.githubusercontent.com/sgakhil/dreamon/main/assets/settings.png" alt="DreamON settings" loading="lazy"></button>
+</figure>
+  </div>
+</section>
+
+<section id="install">
+  <h2>Install</h2>
+  <p>Needs GNOME Shell 50, plus Python 3 with GTK 4 and libadwaita (PyGObject).</p>
+  <div class="code"><pre>git clone https://github.com/sgakhil/dreamon.git
+cd dreamon
+./install.sh
+<span class="c"># Log out and back in, then:
+</span>gnome-extensions enable dreamon@sgakhil.github.io</pre></div>
+  <h2>Limits</h2>
+  <ul class="plain">
+    <li>It can't stop wandering inside Zotero or Obsidian themselves.</li>
+    <li>The tab cover is a window-sized overlay, so it can also cover another allowed window placed over the browser on the same display.</li>
+    <li>It's a lock you put on yourself. Determined escape routes still exist, and that's by design.</li>
+  </ul>
+  <p>Trying it in a nested session, packaging and debugging are in the <a href="https://github.com/sgakhil/dreamon#readme" target="_blank" rel="noopener">README</a>.</p>
+</section>
+
+<p class="next">Next: <a href="/projects/marginalia/">Marginalia</a>, a local-first reading companion for academic research.</p>
+
+</main>
+<footer><a href="/#projects">All projects</a> · MIT licence</footer>
+</div>
+<dialog class="lightbox" id="lightbox" aria-label="Screenshot"><button type="button" aria-label="Close">×</button><img alt=""><p></p></dialog>
+
+<script>
+(function () {
+  const root = document.documentElement, btn = document.getElementById('themeToggle');
+  function apply(t) { root.dataset.theme = t; btn.textContent = t === 'dark' ? 'Light mode' : 'Dark mode'; }
+  try { const saved = localStorage.getItem('theme'); if (saved) apply(saved); } catch (e) {}
+  btn.addEventListener('click', () => {
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark'; apply(next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+  });
+
+  // Screenshots open full size
+  const box = document.getElementById('lightbox'), boxImg = box.querySelector('img'), boxCap = box.querySelector('p');
+  document.querySelectorAll('.shot').forEach(b => b.addEventListener('click', () => {
+    const img = b.querySelector('img');
+    boxImg.src = img.src; boxImg.alt = img.alt;
+    const cap = b.closest('figure') && b.closest('figure').querySelector('figcaption');
+    boxCap.textContent = cap ? cap.textContent : '';
+    box.showModal();
+  }));
+  box.addEventListener('click', e => { if (e.target !== boxImg) box.close(); });
+
+  // Copy buttons on code blocks
+  document.querySelectorAll('.code').forEach(c => {
+    const btn = document.createElement('button'); btn.className = 'copy'; btn.type = 'button'; btn.textContent = 'Copy';
+    btn.addEventListener('click', async () => {
+      const text = [...c.querySelector('pre').childNodes].filter(n => !(n.classList && n.classList.contains('c'))).map(n => n.textContent).join('').replace(/\n{2,}/g, '\n').trim();
+      try { await navigator.clipboard.writeText(text); btn.textContent = 'Copied'; } catch (e) { btn.textContent = 'Select & copy'; }
+      setTimeout(() => btn.textContent = 'Copy', 1600);
+    });
+    c.appendChild(btn);
+  });
+})();
+</script>
+
+</body>
+</html>
