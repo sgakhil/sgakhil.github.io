@@ -1,4 +1,5 @@
-# Fills in titles, images and sources for the links in links.txt.
+# Fills in titles, images and sources for the links in links.txt,
+# and writes the shelf's RSS feed.
 # Runs by itself whenever links.txt changes; nothing to do by hand.
 name: Link previews
 
@@ -27,12 +28,12 @@ jobs:
         run: python .github/scripts/link_previews.py
       - name: Save them
         run: |
-          if git diff --quiet -- assets/links.json && git ls-files --error-unmatch assets/links.json >/dev/null 2>&1; then
+          git add assets/links.json shelf/feed.xml
+          if git diff --cached --quiet; then
             echo "Nothing new."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
-          git add assets/links.json
-          git commit -m "Update link previews"
+          git commit -m "Update link previews and feed"
           git push
