@@ -16,12 +16,13 @@
 <meta property="og:image" content="https://sgakhil.github.io/assets/og-card.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&family=Source+Sans+3:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&family=Source+Sans+3:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root {
   --serif: 'Source Serif 4', Georgia, serif;
   --sans: 'Source Sans 3', system-ui, sans-serif;
   --mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --hand: 'Caveat', 'Segoe Print', 'Bradley Hand', cursive;
 }
 [data-theme="light"] { --bg: #ffffff; --text: #2c3e50; --text-light: #52606d; --text-muted: #8a96a3; --accent: #B71C1C; --accent-dark: #8B0000; --border: #e6e9ee; --bg-alt: #f7f7f6; }
 [data-theme="dark"]  { --bg: #1a1f2e; --text: #dbe0e8; --text-light: #a3aebc; --text-muted: #7a879a; --accent: #E0453F; --accent-dark: #F06A64; --border: #2d3548; --bg-alt: #222838; }
@@ -44,18 +45,32 @@ footer { padding-top: 1.5rem; padding-bottom: 2.5rem; border-top: 1px solid var(
 footer a { color: var(--text-light); }
 @media print { .plain-btn { display: none; } }
 /* ─────────── PAGE ─────────── */
-.wr-group:first-of-type h2 { margin-top: 0; }
+.hand-link { display: block; width: fit-content; font-size: 0.95rem; font-weight: 600; color: var(--accent) !important; margin-bottom: 0.35rem; }
+.wr-group + .wr-group { margin-top: 3rem; }
+.wr-group h2 { margin: 0 0 0.25rem; display: flex; align-items: baseline; gap: 0.6rem; }
+.wr-group h2 .n { font-family: var(--mono); font-size: 0.72rem; font-weight: 400; color: var(--text-muted); }
 .wr-list { list-style: none; }
-.wr-list li { padding: 0.7rem 0; border-bottom: 1px solid var(--border); }
+.wr-list li { position: relative; display: grid; grid-template-columns: 3.2rem minmax(0, 1fr); gap: 0 0.9rem; padding: 0.85rem 0; border-bottom: 1px solid var(--border); }
 .wr-list li:last-child { border-bottom: none; }
 .wr-list:not(.all) li.extra { display: none; }
-.wr-title { font-family: var(--serif); font-size: 1.05rem; color: var(--text); }
-.wr-title:hover { color: var(--accent); }
+.wr-when { font-family: var(--mono); font-size: 0.7rem; line-height: 1.3; color: var(--text-muted); padding-top: 0.35rem; text-transform: uppercase; letter-spacing: 0.06em; }
+.wr-when b { display: block; font-weight: 500; color: var(--accent); font-size: 0.8rem; letter-spacing: 0; }
+.wr-title { font-family: var(--serif); font-size: 1.08rem; line-height: 1.4; color: var(--text); padding-bottom: 2px; }
+.wr-title:hover { color: var(--text); text-decoration: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='6' viewBox='0 0 40 6'%3E%3Cpath d='M0 3.5 Q5 1 10 3.5 T20 3.5 T30 3.5 T40 3.5' fill='none' stroke='%23B71C1C' stroke-width='1.3' stroke-linecap='round' opacity='.75'/%3E%3C/svg%3E");
+  background-repeat: repeat-x; background-position: 0 100%; background-size: 22px 5px; }
+[data-theme="dark"] .wr-title:hover { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='6' viewBox='0 0 40 6'%3E%3Cpath d='M0 3.5 Q5 1 10 3.5 T20 3.5 T30 3.5 T40 3.5' fill='none' stroke='%23E0453F' stroke-width='1.3' stroke-linecap='round' opacity='.85'/%3E%3C/svg%3E"); }
 .wr-meta { font-size: 0.82rem; color: var(--text-muted); }
-.wr-note { font-size: 0.9rem; color: var(--text-light); font-style: italic; }
-.wr-more { margin-top: 0.5rem; }
-.wr-empty { color: var(--text-light); font-style: italic; }
-@media print { .wr-list li.extra { display: block !important; } .wr-more { display: none !important; } }
+.wr-note { font-family: var(--hand); font-size: 1.35rem; line-height: 1.15; color: var(--accent); margin-top: 0.3rem; transform: rotate(-1deg); transform-origin: left; }
+.wr-note::before { content: '↳ '; font-family: var(--sans); font-size: 0.9rem; opacity: 0.7; }
+.wr-more { display: inline-block; margin-top: 0.6rem; margin-left: 4.1rem; font-size: 0.9rem; }
+.wr-empty { font-family: var(--hand); font-size: 1.5rem; color: var(--text-light); }
+/* wide screens: notes move out into the margin, like marginalia */
+@media (min-width: 1260px) {
+  .wr-note { position: absolute; left: calc(100% + 2rem); top: 0.85rem; width: 210px; margin: 0; transform: rotate(-2deg); }
+  .wr-note::before { content: '← '; }
+}
+@media print { .wr-list li.extra { display: grid !important; } .wr-more { display: none !important; } .wr-note { position: static; width: auto; } }
 </style>
 </head>
 <body>
@@ -72,7 +87,7 @@ footer a { color: var(--text-light); }
   <p class="wr-empty" id="wrEmpty" hidden>Nothing on the shelf yet.</p>
 </main>
 
-<footer><a href="/">Akhil S. G.</a></footer>
+<footer><a class="hand-link" href="https://medium.com/@aklsg" target="_blank" rel="noopener">more of my writing is on Medium →</a><a href="/">Akhil S. G.</a></footer>
 </div>
 
 <script>
@@ -102,7 +117,6 @@ footer a { color: var(--text-light); }
       return t ? t[0].toUpperCase() + t.slice(1) : '';
     } catch (e) { return ''; }
   };
-  const month = d => { const t = d && new Date(d + 'T12:00:00'); return t && !isNaN(t) ? t.toLocaleDateString('en-US', { month: 'short', year: 'numeric' }) : ''; };
   const parse = text => text.split('\n').map(l => l.trim()).filter(l => l && !l.startsWith('#')).map(l => {
     const mine = /^me\s*:/i.test(l); l = l.replace(/^me\s*:\s*/i, '');
     const [url, ...rest] = l.split('|');
@@ -113,17 +127,22 @@ footer a { color: var(--text-light); }
     const d = x.details || {}, vid = d.youtube || ytId(x.url);
     const title = d.title || (vid ? 'Video on YouTube' : slugTitle(x.url) || host(x.url));
     const site = d.site || (vid ? 'YouTube' : host(x.url));
-    const meta = [esc(d.author && d.author !== site ? `${site} · ${d.author}` : site), vid ? 'video' : '', esc(month(d.added))].filter(Boolean).join(' · ');
+    const meta = esc(d.author && d.author !== site ? `${site} · ${d.author}` : site);
+    const t = d.added && new Date(d.added + 'T12:00:00'), ok = t && !isNaN(t);
+    const when = `<div class="wr-when" title="${vid ? 'Watch' : 'Read'}"><b aria-hidden="true">${vid ? '▶' : '¶'}</b>${ok ? t.toLocaleDateString('en-US', { month: 'short' }) + '<br>' + t.getFullYear() : ''}</div>`;
     return `<li${i >= SHOW ? ' class="extra"' : ''}>
-      <a class="wr-title" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(title)}</a>
-      <div class="wr-meta">${meta}</div>
-      ${x.note ? `<div class="wr-note">${esc(x.note)}</div>` : ''}
+      ${when}
+      <div>
+        <a class="wr-title" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(title)}</a>
+        <div class="wr-meta">${meta}</div>
+        ${x.note ? `<div class="wr-note">${esc(x.note)}</div>` : ''}
+      </div>
     </li>`;
   }
 
   function group(heading, items) {
     const more = items.length > SHOW ? `<a href="#" class="wr-more" data-more>Show all ${items.length}</a>` : '';
-    return `<div class="wr-group">${heading ? `<h2>${heading}</h2>` : ''}<ul class="wr-list">${items.map(row).join('')}</ul>${more}</div>`;
+    return `<div class="wr-group">${heading ? `<h2>${heading} <span class="n">${items.length}</span></h2>` : ''}<ul class="wr-list">${items.map(row).join('')}</ul>${more}</div>`;
   }
 
   function show(items) {
