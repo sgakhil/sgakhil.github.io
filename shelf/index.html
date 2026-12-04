@@ -6,6 +6,7 @@
 <title>Watch &amp; read — Akhil S. G.</title>
 <meta name="description" content="Talks, videos and reading: recordings and writing by Akhil S. G., and things worth your time.">
 <link rel="canonical" href="https://sgakhil.github.io/shelf/">
+<link rel="alternate" type="application/rss+xml" title="Watch &amp; read · Akhil S. G." href="/shelf/feed.xml">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23B71C1C'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='30' fill='white'%3ESG%3C/text%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <meta property="og:type" content="website">
@@ -39,7 +40,15 @@ a:hover { color: var(--accent-dark); text-decoration: underline; text-underline-
 .plain-btn:hover { color: var(--accent); }
 main { padding-top: 3.5rem; padding-bottom: 3rem; }
 h1 { font-family: var(--serif); font-size: 2rem; font-weight: 700; line-height: 1.2; margin-bottom: 0.4rem; }
-.sub { color: var(--text-light); margin-bottom: 2.5rem; }
+.sub { color: var(--text-light); margin-bottom: 0.3rem; }
+.subscribe { margin-bottom: 2.5rem; font-size: 0.88rem; }
+.sub-btn { display: inline-flex; align-items: center; gap: 0.4rem; background: none; border: none; padding: 0; font: inherit; font-weight: 600; color: var(--accent); cursor: pointer; }
+.sub-btn svg { width: 0.85em; height: 0.85em; fill: currentColor; }
+.sub-btn:hover { color: var(--accent-dark); }
+.sub-box { margin-top: 0.6rem; padding: 0.8rem 1rem; background: var(--bg-alt); border-radius: 6px; color: var(--text-light); }
+.sub-url { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 1rem; margin-top: 0.4rem; }
+.sub-url code { font-family: var(--mono); font-size: 0.8rem; color: var(--text); word-break: break-all; }
+.sub-url .plain-btn { font-size: 0.85rem; font-weight: 600; color: var(--accent); }
 h2 { font-family: var(--serif); font-size: 1.25rem; font-weight: 600; margin: 2.5rem 0 0.5rem; }
 footer { padding-top: 1.5rem; padding-bottom: 2.5rem; border-top: 1px solid var(--border); font-size: 0.85rem; color: var(--text-muted); }
 footer a { color: var(--text-light); }
@@ -83,6 +92,13 @@ footer a { color: var(--text-light); }
 <main>
   <h1>Watch &amp; read</h1>
   <p class="sub">Recordings and writing of mine, and things I keep coming back to.</p>
+  <div class="subscribe">
+    <button type="button" class="sub-btn" id="subBtn" aria-expanded="false" aria-controls="subBox"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="3" cy="13" r="1.8"/><path d="M1.5 6.8a7.7 7.7 0 0 1 7.7 7.7M1.5 1.8a12.7 12.7 0 0 1 12.7 12.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Subscribe</button>
+    <div class="sub-box" id="subBox" hidden>
+      Paste this address into a feed reader (Feedly, Inoreader, NetNewsWire, Reeder…) to get each new addition.
+      <div class="sub-url"><code id="feedUrl">https://sgakhil.github.io/shelf/feed.xml</code><button type="button" class="plain-btn" id="copyFeed">Copy</button></div>
+    </div>
+  </div>
   <div id="wrOut"></div>
   <p class="wr-empty" id="wrEmpty" hidden>Nothing on the shelf yet.</p>
 </main>
@@ -101,6 +117,17 @@ footer a { color: var(--text-light); }
     try { localStorage.setItem('theme', next); } catch (e) {}
   });
 })();
+// Subscribe: show the feed address with a copy button
+(function () {
+  const btn = document.getElementById('subBtn'), box = document.getElementById('subBox'), copy = document.getElementById('copyFeed');
+  btn.addEventListener('click', () => { box.hidden = !box.hidden; btn.setAttribute('aria-expanded', String(!box.hidden)); });
+  copy.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(document.getElementById('feedUrl').textContent); copy.textContent = 'Copied'; }
+    catch (e) { copy.textContent = 'Select and copy'; }
+    setTimeout(() => copy.textContent = 'Copy', 1600);
+  });
+})();
+
 // ── Watch & read: reads links.txt (your list) and assets/links.json (details filled in by GitHub) ──
 {
   const SHOW = 20;
