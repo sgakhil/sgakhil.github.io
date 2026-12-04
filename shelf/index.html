@@ -74,12 +74,19 @@ footer a { color: var(--text-light); }
 .wr-note::before { content: '↳ '; font-family: var(--sans); font-size: 0.9rem; opacity: 0.7; }
 .wr-more { display: inline-block; margin-top: 0.6rem; margin-left: 4.1rem; font-size: 0.9rem; }
 .wr-empty { font-family: var(--hand); font-size: 1.5rem; color: var(--text-light); }
+.wr-quotes { margin-top: 0.6rem; }
+.wr-quote { font-family: var(--serif); font-size: 0.97rem; line-height: 1.55; color: var(--text-light); border-left: 2px solid var(--accent); padding: 0.05rem 0 0.05rem 0.9rem; margin: 0.55rem 0 0; }
+.wr-quotes:not(.open) .wr-quote.more { display: none; }
+.wr-at { font-family: var(--mono); font-size: 0.72rem; white-space: nowrap; margin-left: 0.3rem; color: var(--text-muted); }
+a.wr-at { color: var(--accent); }
+.wr-qmore { margin-top: 0.45rem; background: none; border: none; padding: 0; font: inherit; font-size: 0.85rem; font-weight: 600; color: var(--accent); cursor: pointer; }
+.wr-qmore:hover { color: var(--accent-dark); }
 /* wide screens: notes move out into the margin, like marginalia */
 @media (min-width: 1260px) {
   .wr-note { position: absolute; left: calc(100% + 2rem); top: 0.85rem; width: 210px; margin: 0; transform: rotate(-2deg); }
   .wr-note::before { content: '← '; }
 }
-@media print { .wr-list li.extra { display: grid !important; } .wr-more { display: none !important; } .wr-note { position: static; width: auto; } }
+@media print { .wr-quote.more { display: block !important; } .wr-qmore { display: none !important; } .wr-list li.extra { display: grid !important; } .wr-more { display: none !important; } .wr-note { position: static; width: auto; } }
 </style>
 </head>
 <body>
@@ -144,11 +151,42 @@ footer a { color: var(--text-light); }
       return t ? t[0].toUpperCase() + t.slice(1) : '';
     } catch (e) { return ''; }
   };
-  const parse = text => text.split('\n').map(l => l.trim()).filter(l => l && !l.startsWith('#')).map(l => {
-    const mine = /^me\s*:/i.test(l); l = l.replace(/^me\s*:\s*/i, '');
-    const [url, ...rest] = l.split('|');
-    return { url: url.trim(), mine, note: rest.join('|').trim() };
-  }).filter(x => /^https?:\/\//i.test(x.url));
+  // a line starting with > under a link is a quote from it; end it with @ 9:20 (or @ p. 42) to mark where
+  const parse = text => {
+    const out = [];
+    for (let l of text.split('\n')) {
+      l = l.trim();
+      if (!l || l.startsWith('#')) continue;
+      if (l.startsWith('>')) {
+        if (!out.length) continue;
+        let q = l.replace(/^>\s*/, ''), at = '';
+        const m = q.match(/\s@\s*([^@]+)$/);
+        if (m) { at = m[1].trim(); q = q.slice(0, m.index).trim(); }
+        q = q.replace(/^["“]+|["”]+$/g, '').trim();
+        if (q) out[out.length - 1].quotes.push({ q, at });
+        continue;
+      }
+      const mine = /^me\s*:/i.test(l); l = l.replace(/^me\s*:\s*/i, '');
+      const [url, ...rest] = l.split('|');
+      if (/^https?:\/\//i.test(url.trim())) out.push({ url: url.trim(), mine, note: rest.join('|').trim(), quotes: [] });
+    }
+    return out;
+  };
+  // "9:20", "9.20" or "1:02:03" -> seconds
+  const secs = t => { const m = String(t).match(/^(?:(\d+)[:.])?(\d{1,2})[:.](\d{2})$/); return m ? (+(m[1] || 0)) * 3600 + (+m[2]) * 60 + (+m[3]) : null; };
+  const QSHOW = 2;
+  function quotes(x, vid) {
+    if (!x.quotes.length) return '';
+    const items = x.quotes.map((o, i) => {
+      const s = vid && secs(o.at);
+      const at = !o.at ? '' : s != null
+        ? ` <a class="wr-at" href="https://www.youtube.com/watch?v=${esc(vid)}&amp;t=${s}s" target="_blank" rel="noopener" title="Watch from ${esc(o.at)}">▶ ${esc(o.at.replace('.', ':'))}</a>`
+        : ` <span class="wr-at">${esc(o.at)}</span>`;
+      return `<blockquote class="wr-quote${i >= QSHOW ? ' more' : ''}">“${esc(o.q)}”${at}</blockquote>`;
+    }).join('');
+    const extra = x.quotes.length - QSHOW;
+    return `<div class="wr-quotes">${items}${extra > 0 ? `<button type="button" class="wr-qmore" data-q>${extra} more ${extra === 1 ? 'quote' : 'quotes'}</button>` : ''}</div>`;
+  }
 
   function row(x, i) {
     const d = x.details || {}, vid = d.youtube || ytId(x.url);
@@ -163,6 +201,7 @@ footer a { color: var(--text-light); }
         <a class="wr-title" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(title)}</a>
         <div class="wr-meta">${meta}</div>
         ${x.note ? `<div class="wr-note">${esc(x.note)}</div>` : ''}
+        ${quotes(x, vid)}
       </div>
     </li>`;
   }
@@ -178,6 +217,8 @@ footer a { color: var(--text-light); }
     const mine = items.filter(x => x.mine), rec = items.filter(x => !x.mine);
     out.innerHTML = mine.length && rec.length ? group('By me', mine) + group('Recommended', rec) : group('', items);
     out.addEventListener('click', e => {
+      const q = e.target.closest('[data-q]');
+      if (q) { q.parentElement.classList.add('open'); q.remove(); return; }
       const m = e.target.closest('[data-more]'); if (!m) return;
       e.preventDefault(); m.previousElementSibling.classList.add('all'); m.remove();
     });
