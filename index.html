@@ -175,6 +175,8 @@ a:hover { color: var(--accent-dark); text-decoration: underline; text-underline-
 .side-nav a:hover { color: var(--text); text-decoration: none; }
 .side-nav a.active { color: var(--accent); }
 .side-nav { position: relative; }
+.side-nav .nav-page { margin-top: 0.6rem; padding-top: 0.6rem; border-top: 1px dashed var(--border); }
+.side-nav .nav-page span { font-size: 0.8em; color: var(--text-muted); }
 .nav-spacer { display: none; height: 0; }
 .nav-marker {
   position: absolute; left: -1px; top: 0; width: 2px; height: 0; background: var(--accent);
@@ -516,6 +518,7 @@ strong .mn, .mn strong { font-weight: 600; }
   .side-nav a { border-left: none; padding: 0.3rem 0.7rem; white-space: nowrap; border-radius: 20px; }
   .side-nav a.active { background: var(--accent-light); }
   .nav-marker { display: none; }
+  .side-nav .nav-page { margin: 0; padding: 0; border: none; }
   .nav-spacer { display: block; }
   .side-nav.pinned {
     position: fixed; top: 0; left: 0; right: 0; z-index: 40; margin: 0;
@@ -630,6 +633,7 @@ strong .mn, .mn strong { font-weight: 600; }
     <li><a href="#experience">Experience</a></li>
     <li><a href="#service">Service & Awards</a></li>
     <li><a href="#education">Education</a></li>
+    <li class="nav-page"><a href="/shelf/">Watch &amp; read <span aria-hidden="true">↗</span></a></li>
   </ul>
 </aside>
 
@@ -1779,7 +1783,7 @@ document.querySelector('[data-filter-group="exp"] .tab.active')?.click();
 // ── Sidebar: section tracking, sliding marker, progress, back to top ──
 {
   const nav = document.getElementById('sideNav');
-  const links = [...nav.querySelectorAll('a')];
+  const links = [...nav.querySelectorAll('a[href^="#"]')];
   const sections = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
   const marker = document.createElement('span');
   marker.className = 'nav-marker'; marker.setAttribute('aria-hidden', 'true');
