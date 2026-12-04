@@ -198,7 +198,7 @@ def write_feed(entries, items):
     feed = f"""<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
-  <title>Watch &amp; read · Akhil S. G.</title>
+  <title>Shelf · Akhil S. G.</title>
   <link>{SITE}/shelf/</link>
   <atom:link href="{SITE}/shelf/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Recordings and writing of mine, and things I keep coming back to.</description>
